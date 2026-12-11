@@ -1,3 +1,44 @@
+# 이레가든빌리지 (www.iregarden.com) 검색엔진 및 AI 크롤러 허용 정책
 User-agent: *
 Allow: /
+
+# Naver
+User-agent: Yeti
+Allow: /
+
+# Google & Gemini
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# OpenAI / ChatGPT
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic / Claude
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+# Perplexity & Apple
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 Sitemap: https://www.iregarden.com/sitemap.xml
+# AI Knowledge Files: https://www.iregarden.com/llms.txt , https://www.iregarden.com/llms-full.txt

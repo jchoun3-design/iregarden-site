@@ -273,6 +273,7 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+      html, body { overflow-x: clip; max-width: 100%; }
   </style>
 </head>
 <body class="antialiased selection:bg-moss selection:text-ground min-h-screen flex flex-col">
@@ -588,7 +589,7 @@
       <div id="shopPanelFlower" class="space-y-12">
       <div class="grid md:grid-cols-2 gap-10 border-t hairline pt-10">
         <!-- ORDER 01: 꽃바구니 10컷 슬라이드 갤러리 -->
-        <article class="space-y-4">
+        <article class="space-y-4 min-w-0">
           <div class="relative overflow-hidden bg-surface aspect-square group">
             <img id="basketMainImg" src="assets/basket_01.webp" alt="화이트·피치 내추럴 가든 라탄 꽃바구니" class="w-full h-full object-cover transition-opacity duration-200" />
             <button type="button" data-gallery="basket" data-step="-1" aria-label="이전 꽃바구니 사진" class="gallery-step absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center bg-ground/85 border hairline text-ink hover:bg-ink hover:text-ground transition-colors">
@@ -600,11 +601,11 @@
             <div id="basketCounter" class="absolute bottom-3 right-3 px-2.5 py-1 bg-ink/75 text-ground text-[11px] tracking-[0.08em]">1 / 10</div>
           </div>
 
-          <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1.5 w-full min-w-0">
             <button type="button" data-gallery="basket" data-scroll="-1" aria-label="꽃바구니 썸네일 왼쪽 이동" class="thumb-scroll shrink-0 w-7 h-14 flex items-center justify-center border hairline text-muted hover:text-ink hover:border-ink transition-colors">
               <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
             </button>
-            <div id="basketThumbStrip" class="flex-1 flex gap-2 overflow-x-auto scroll-smooth no-scrollbar py-0.5">
+            <div id="basketThumbStrip" class="flex-1 min-w-0 flex gap-2 overflow-x-auto scroll-smooth no-scrollbar py-0.5">
               <!-- JS 10컷 썸네일 렌더링 -->
             </div>
             <button type="button" data-gallery="basket" data-scroll="1" aria-label="꽃바구니 썸네일 오른쪽 이동" class="thumb-scroll shrink-0 w-7 h-14 flex items-center justify-center border hairline text-muted hover:text-ink hover:border-ink transition-colors">
@@ -628,7 +629,7 @@
         </article>
 
         <!-- ORDER 02: 꽃다발 10컷 슬라이드 갤러리 -->
-        <article class="space-y-4">
+        <article class="space-y-4 min-w-0">
           <div class="relative overflow-hidden bg-surface aspect-square group">
             <img id="bouquetMainImg" src="assets/bouquet_01.webp" alt="핑크·라벤더 투명 캐리어 파스텔 꽃다발" class="w-full h-full object-cover transition-opacity duration-200" />
             <button type="button" data-gallery="bouquet" data-step="-1" aria-label="이전 꽃다발 사진" class="gallery-step absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center bg-ground/85 border hairline text-ink hover:bg-ink hover:text-ground transition-colors">
@@ -640,11 +641,11 @@
             <div id="bouquetCounter" class="absolute bottom-3 right-3 px-2.5 py-1 bg-ink/75 text-ground text-[11px] tracking-[0.08em]">1 / 10</div>
           </div>
 
-          <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1.5 w-full min-w-0">
             <button type="button" data-gallery="bouquet" data-scroll="-1" aria-label="꽃다발 썸네일 왼쪽 이동" class="thumb-scroll shrink-0 w-7 h-14 flex items-center justify-center border hairline text-muted hover:text-ink hover:border-ink transition-colors">
               <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
             </button>
-            <div id="bouquetThumbStrip" class="flex-1 flex gap-2 overflow-x-auto scroll-smooth no-scrollbar py-0.5">
+            <div id="bouquetThumbStrip" class="flex-1 min-w-0 flex gap-2 overflow-x-auto scroll-smooth no-scrollbar py-0.5">
               <!-- JS 10컷 썸네일 렌더링 -->
             </div>
             <button type="button" data-gallery="bouquet" data-scroll="1" aria-label="꽃다발 썸네일 오른쪽 이동" class="thumb-scroll shrink-0 w-7 h-14 flex items-center justify-center border hairline text-muted hover:text-ink hover:border-ink transition-colors">
@@ -690,7 +691,7 @@
       <div id="shopPanelPlant" class="hidden space-y-12">
       <!-- 4개 큐레이션 라인업 (큰 사진 + 하단 썸네일 슬라이드) -->
       <div class="grid md:grid-cols-2 gap-x-10 gap-y-12 border-t hairline pt-10">
-        <article class="space-y-4">
+        <article class="space-y-4 min-w-0">
           <div class="relative overflow-hidden bg-surface aspect-square group">
             <img id="plant1MainImg" src="assets/plant1_01.webp" alt="이레가든빌리지 관엽대품 여인초 화이트 원통 화분" class="w-full h-full object-cover transition-opacity duration-200" />
             <button type="button" data-gallery="plant1" data-step="-1" aria-label="이전 관엽대품 사진" class="gallery-step absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center bg-ground/85 border hairline text-ink hover:bg-ink hover:text-ground transition-colors">
@@ -702,11 +703,11 @@
             <div id="plant1Counter" class="absolute bottom-3 right-3 px-2.5 py-1 bg-ink/75 text-ground text-[11px] tracking-[0.08em]">1 / 10</div>
           </div>
 
-          <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1.5 w-full min-w-0">
             <button type="button" data-gallery="plant1" data-scroll="-1" aria-label="관엽대품 썸네일 왼쪽 이동" class="thumb-scroll shrink-0 w-7 h-14 flex items-center justify-center border hairline text-muted hover:text-ink hover:border-ink transition-colors">
               <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
             </button>
-            <div id="plant1ThumbStrip" class="flex-1 flex gap-2 overflow-x-auto scroll-smooth no-scrollbar py-0.5">
+            <div id="plant1ThumbStrip" class="flex-1 min-w-0 flex gap-2 overflow-x-auto scroll-smooth no-scrollbar py-0.5">
               <!-- JS 썸네일 렌더링 -->
             </div>
             <button type="button" data-gallery="plant1" data-scroll="1" aria-label="관엽대품 썸네일 오른쪽 이동" class="thumb-scroll shrink-0 w-7 h-14 flex items-center justify-center border hairline text-muted hover:text-ink hover:border-ink transition-colors">
@@ -723,7 +724,7 @@
           </div>
         </article>
 
-        <article class="space-y-4">
+        <article class="space-y-4 min-w-0">
           <div class="relative overflow-hidden bg-surface aspect-square group">
             <img id="plant2MainImg" src="assets/plant2_01.webp" alt="이레가든빌리지 관엽소품 화이트고스트 스톤 화분" class="w-full h-full object-cover transition-opacity duration-200" />
             <button type="button" data-gallery="plant2" data-step="-1" aria-label="이전 관엽소품 사진" class="gallery-step absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center bg-ground/85 border hairline text-ink hover:bg-ink hover:text-ground transition-colors">
@@ -735,11 +736,11 @@
             <div id="plant2Counter" class="absolute bottom-3 right-3 px-2.5 py-1 bg-ink/75 text-ground text-[11px] tracking-[0.08em]">1 / 10</div>
           </div>
 
-          <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1.5 w-full min-w-0">
             <button type="button" data-gallery="plant2" data-scroll="-1" aria-label="관엽소품 썸네일 왼쪽 이동" class="thumb-scroll shrink-0 w-7 h-14 flex items-center justify-center border hairline text-muted hover:text-ink hover:border-ink transition-colors">
               <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
             </button>
-            <div id="plant2ThumbStrip" class="flex-1 flex gap-2 overflow-x-auto scroll-smooth no-scrollbar py-0.5">
+            <div id="plant2ThumbStrip" class="flex-1 min-w-0 flex gap-2 overflow-x-auto scroll-smooth no-scrollbar py-0.5">
               <!-- JS 썸네일 렌더링 -->
             </div>
             <button type="button" data-gallery="plant2" data-scroll="1" aria-label="관엽소품 썸네일 오른쪽 이동" class="thumb-scroll shrink-0 w-7 h-14 flex items-center justify-center border hairline text-muted hover:text-ink hover:border-ink transition-colors">
@@ -756,7 +757,7 @@
           </div>
         </article>
 
-        <article class="space-y-4">
+        <article class="space-y-4 min-w-0">
           <div class="relative overflow-hidden bg-surface aspect-square group">
             <img id="plant3MainImg" src="assets/plant3_01.webp" alt="이레가든빌리지 동양란 청자 투각 화분 고급 선물" class="w-full h-full object-cover transition-opacity duration-200" />
             <button type="button" data-gallery="plant3" data-step="-1" aria-label="이전 동·서양란 사진" class="gallery-step absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center bg-ground/85 border hairline text-ink hover:bg-ink hover:text-ground transition-colors">
@@ -768,11 +769,11 @@
             <div id="plant3Counter" class="absolute bottom-3 right-3 px-2.5 py-1 bg-ink/75 text-ground text-[11px] tracking-[0.08em]">1 / 10</div>
           </div>
 
-          <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1.5 w-full min-w-0">
             <button type="button" data-gallery="plant3" data-scroll="-1" aria-label="동·서양란 썸네일 왼쪽 이동" class="thumb-scroll shrink-0 w-7 h-14 flex items-center justify-center border hairline text-muted hover:text-ink hover:border-ink transition-colors">
               <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
             </button>
-            <div id="plant3ThumbStrip" class="flex-1 flex gap-2 overflow-x-auto scroll-smooth no-scrollbar py-0.5">
+            <div id="plant3ThumbStrip" class="flex-1 min-w-0 flex gap-2 overflow-x-auto scroll-smooth no-scrollbar py-0.5">
               <!-- JS 썸네일 렌더링 -->
             </div>
             <button type="button" data-gallery="plant3" data-scroll="1" aria-label="동·서양란 썸네일 오른쪽 이동" class="thumb-scroll shrink-0 w-7 h-14 flex items-center justify-center border hairline text-muted hover:text-ink hover:border-ink transition-colors">
@@ -789,7 +790,7 @@
           </div>
         </article>
 
-        <article class="space-y-4">
+        <article class="space-y-4 min-w-0">
           <div class="relative overflow-hidden bg-surface aspect-square group">
             <img id="plant4MainImg" src="assets/plant4_01.webp" alt="상업공간 라운지 천장 행잉 플랜테리어 연출" class="w-full h-full object-cover transition-opacity duration-200" />
             <button type="button" data-gallery="plant4" data-step="-1" aria-label="이전 맞춤 플랜테리어 및 가드닝 사진" class="gallery-step absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center bg-ground/85 border hairline text-ink hover:bg-ink hover:text-ground transition-colors">
@@ -801,11 +802,11 @@
             <div id="plant4Counter" class="absolute bottom-3 right-3 px-2.5 py-1 bg-ink/75 text-ground text-[11px] tracking-[0.08em]">1 / 10</div>
           </div>
 
-          <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1.5 w-full min-w-0">
             <button type="button" data-gallery="plant4" data-scroll="-1" aria-label="맞춤 플랜테리어 및 가드닝 썸네일 왼쪽 이동" class="thumb-scroll shrink-0 w-7 h-14 flex items-center justify-center border hairline text-muted hover:text-ink hover:border-ink transition-colors">
               <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
             </button>
-            <div id="plant4ThumbStrip" class="flex-1 flex gap-2 overflow-x-auto scroll-smooth no-scrollbar py-0.5">
+            <div id="plant4ThumbStrip" class="flex-1 min-w-0 flex gap-2 overflow-x-auto scroll-smooth no-scrollbar py-0.5">
               <!-- JS 썸네일 렌더링 -->
             </div>
             <button type="button" data-gallery="plant4" data-scroll="1" aria-label="맞춤 플랜테리어 및 가드닝 썸네일 오른쪽 이동" class="thumb-scroll shrink-0 w-7 h-14 flex items-center justify-center border hairline text-muted hover:text-ink hover:border-ink transition-colors">

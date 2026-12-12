@@ -372,6 +372,23 @@
         </button>
       </div>
 
+      <!-- 살아있는 홈페이지: 유튜브 쇼츠 자동 연동 -->
+      <div id="homeShortsSection" class="hidden border-t hairline pt-12">
+        <div class="flex items-baseline justify-between mb-6 gap-4">
+          <div class="min-w-0">
+            <p class="text-[11px] tracking-[0.18em] uppercase text-muted">YOUTUBE SHORTS</p>
+            <h2 class="font-editorial text-xl text-ink mt-1">이레가든빌리지 쇼츠</h2>
+          </div>
+          <a href="https://www.youtube.com/@iregardenvillage" target="_blank" rel="noopener noreferrer" class="shrink-0 text-xs text-muted hover:text-ink underline underline-offset-4">
+            YouTube 채널 보기
+          </a>
+        </div>
+
+        <div id="homeShortsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <!-- JS 렌더링 -->
+        </div>
+      </div>
+
       <!-- 살아있는 홈페이지: 블로그 근황 & 새 소식 미리보기 -->
       <div class="border-t hairline pt-12">
         <div class="flex items-baseline justify-between mb-6">
@@ -1050,6 +1067,7 @@
       <div class="flex items-end gap-4">
         <a href="https://m.blog.naver.com/ire-garden" target="_blank" rel="noopener noreferrer" class="hover:text-ink">Blog</a>
         <a href="https://pf.kakao.com/_hayxaxj" target="_blank" rel="noopener noreferrer" class="hover:text-ink">Kakao</a>
+        <a href="https://www.youtube.com/@iregardenvillage" target="_blank" rel="noopener noreferrer" class="hover:text-ink">YouTube</a>
         <button id="openGeoModalFooter" type="button" class="hover:text-ink underline underline-offset-4">GEO JSON-LD</button>
       </div>
     </div>
@@ -1111,6 +1129,24 @@
     </div>
   </div>
 
+
+  <!-- 유튜브 쇼츠 클릭 재생 모달 -->
+  <div id="shortsModal" class="hidden fixed inset-0 z-50 bg-ink/85 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="shortsModalTitle">
+    <div class="relative w-full max-w-[360px] flex flex-col items-center gap-3">
+      <div class="w-full flex items-center justify-between gap-3 text-ground">
+        <p id="shortsModalTitle" class="text-xs font-medium truncate">이레가든빌리지 쇼츠</p>
+        <button id="shortsCloseBtn" type="button" aria-label="닫기" class="shrink-0 w-9 h-9 flex items-center justify-center text-ground/80 hover:text-ground border border-ground/25 hover:border-ground transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="w-full aspect-[9/16] max-h-[76vh] bg-black overflow-hidden border border-ground/15 shadow-2xl">
+        <iframe id="shortsIframe" src="" title="이레가든빌리지 유튜브 쇼츠" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <a id="shortsExternalLink" href="https://www.youtube.com/@iregardenvillage" target="_blank" rel="noopener noreferrer" class="text-[11px] text-ground/75 hover:text-ground underline underline-offset-4">
+        YouTube에서 크게 보기
+      </a>
+    </div>
+  </div>
 
   <!-- GEO JSON-LD 확인 모달 (푸터에서 필요할 때만 열람) -->
   <div id="geoModal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="geoModalTitle">
@@ -1527,6 +1563,73 @@
       if (activeBanner) {
         showSeasonPopup(activeBanner);
       }
+
+      // 3. Live YouTube Shorts RSS sync via Cloudflare Pages Function (/api/shorts)
+      if (location.protocol.startsWith("http")) {
+        try {
+          const res = await fetch("/api/shorts", { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data.items) && data.items.length > 0) {
+              renderShorts(data.items);
+            }
+          }
+        } catch (e) {}
+      }
+    }
+
+    function renderShorts(items) {
+      const section = document.getElementById("homeShortsSection");
+      const grid = document.getElementById("homeShortsGrid");
+      if (!section || !grid || !items.length) return;
+      const list = items.slice(0, 4);
+      grid.innerHTML = list.map((item, idx) => `
+        <button type="button" data-short-idx="${idx}" class="group min-w-0 text-left space-y-2 focus:outline-none">
+          <div class="relative overflow-hidden bg-surface aspect-[9/16] border hairline">
+            <img src="${escapeHtml(item.thumbnail)}" alt="${escapeHtml(item.title)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="w-10 h-10 rounded-full bg-ink/65 text-ground flex items-center justify-center border border-ground/30 group-hover:bg-ink/85 group-hover:scale-105 transition">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 ml-0.5" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </div>
+            ${item.isShort ? '<span class="absolute top-2.5 left-2.5 px-1.5 py-0.5 text-[10px] font-latin tracking-[0.12em] uppercase bg-ink/70 text-ground">Shorts</span>' : ''}
+          </div>
+          <div class="min-w-0 space-y-0.5">
+            <p class="text-xs text-ink font-medium leading-snug line-clamp-2 group-hover:underline underline-offset-2">${escapeHtml(item.title)}</p>
+            ${item.date ? `<p class="text-[11px] font-latin text-muted">${escapeHtml(item.date)}</p>` : ''}
+          </div>
+        </button>
+      `).join("");
+
+      grid.querySelectorAll("[data-short-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = list[Number(btn.dataset.shortIdx)];
+          if (item) openShortsModal(item);
+        });
+      });
+      section.classList.remove("hidden");
+    }
+
+    function openShortsModal(item) {
+      const modal = document.getElementById("shortsModal");
+      const iframe = document.getElementById("shortsIframe");
+      const titleEl = document.getElementById("shortsModalTitle");
+      const extLink = document.getElementById("shortsExternalLink");
+      if (!modal || !iframe) return;
+      if (titleEl) titleEl.textContent = item.title || "이레가든빌리지 쇼츠";
+      if (extLink) extLink.href = item.url || `https://www.youtube.com/shorts/${item.videoId}`;
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(item.videoId)}?autoplay=1&rel=0&playsinline=1`;
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeShortsModal() {
+      const modal = document.getElementById("shortsModal");
+      const iframe = document.getElementById("shortsIframe");
+      if (iframe) iframe.src = "";
+      if (modal) modal.classList.add("hidden");
+      document.body.style.overflow = "";
     }
 
     const SPACE_GALLERY_ITEMS = [
@@ -1867,6 +1970,15 @@
       }
       document.addEventListener("keydown", e => {
         if (e.key === "Escape" && spModal && !spModal.classList.contains("hidden")) closeSeasonPopup(false);
+      });
+      const shortsClose = document.getElementById("shortsCloseBtn");
+      const shortsModalEl = document.getElementById("shortsModal");
+      if (shortsClose) shortsClose.addEventListener("click", closeShortsModal);
+      if (shortsModalEl) {
+        shortsModalEl.addEventListener("click", e => { if (e.target === shortsModalEl) closeShortsModal(); });
+      }
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && shortsModalEl && !shortsModalEl.classList.contains("hidden")) closeShortsModal();
       });
       initLiveAutomation();
 

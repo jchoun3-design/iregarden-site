@@ -275,6 +275,14 @@
     }
       html, body { overflow-x: clip; max-width: 100%; }
   </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-096QXBGRKV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("js", new Date());
+    gtag("config", "G-096QXBGRKV");
+  </script>
 </head>
 <body class="antialiased selection:bg-moss selection:text-ground min-h-screen flex flex-col">
 
@@ -1518,6 +1526,37 @@
       }
 
       modal.classList.remove("hidden");
+      document.addEventListener("click", (e) => {
+        const a = e.target.closest("a[href]");
+        if (!a) return;
+        const href = a.getAttribute("href") || "";
+        const label = (a.textContent || "").trim().slice(0, 60);
+        if (href.includes("booking.naver.com")) {
+          trackGaEvent("naver_booking_click", { link_text: label, link_url: href });
+        } else if (href.includes("pf.kakao.com")) {
+          trackGaEvent("kakao_consult_click", { link_text: label, link_url: href });
+        } else if (href.startsWith("tel:")) {
+          trackGaEvent("phone_call_click", { phone_number: href.replace("tel:", ""), link_text: label });
+        } else if (href.includes("blog.naver.com")) {
+          trackGaEvent("naver_blog_click", { link_text: label, link_url: href });
+        } else if (href.includes("youtube.com")) {
+          trackGaEvent("youtube_channel_click", { link_text: label, link_url: href });
+        }
+      });
+
+      document.querySelectorAll("[data-nav]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetView = btn.getAttribute("data-nav");
+          if (targetView) {
+            trackGaEvent("page_view", {
+              page_title: `이레가든빌리지 - ${targetView}`,
+              page_location: `${location.origin}/#${targetView}`,
+              page_path: `/#${targetView}`
+            });
+          }
+        });
+      });
+
       if (window.lucide) window.lucide.createIcons();
     }
 
@@ -1611,7 +1650,19 @@
       section.classList.remove("hidden");
     }
 
+    function trackGaEvent(eventName, params) {
+      try {
+        if (typeof window.gtag === "function") {
+          window.gtag("event", eventName, params || {});
+        }
+      } catch (e) {}
+    }
+
     function openShortsModal(item) {
+      trackGaEvent("youtube_shorts_play", {
+        video_id: item.videoId || "",
+        video_title: item.title || ""
+      });
       const modal = document.getElementById("shortsModal");
       const iframe = document.getElementById("shortsIframe");
       const titleEl = document.getElementById("shortsModalTitle");

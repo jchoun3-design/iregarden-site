@@ -1,8 +1,8 @@
 // Cloudflare Pages Function: /api/shorts
 // Fetches 이레가든빌리지 YouTube Shorts & Videos live with multi-source fallback
 export async function onRequestGet() {
-  const CHANNEL_ID = "UCa9UYF9Rv1y0dvUfHblF4rQ";
-  const UPLOADS_PLAYLIST_ID = "UUa9UYF9Rv1y0dvUfHblF4rQ";
+  const CHANNEL_ID = "UCa9UYE9Rv1y0dvUfHblF4rQ";
+  const UPLOADS_PLAYLIST_ID = "UUa9UYE9Rv1y0dvUfHblF4rQ";
   const CHANNEL_HANDLE = "@iregardenvillage";
   const CHANNEL_URL = `https://www.youtube.com/${CHANNEL_HANDLE}`;
 
@@ -63,7 +63,6 @@ export async function onRequestGet() {
     return items;
   };
 
-  // Balanced-brace JSON extractor for ytInitialData (handles any trailing JS inside <script>)
   const extractJsonAfterMarker = (html, marker) => {
     const idx = html.indexOf(marker);
     if (idx === -1) return null;
@@ -75,19 +74,13 @@ export async function onRequestGet() {
     for (let i = start; i < html.length; i++) {
       const ch = html[i];
       if (inStr) {
-        if (esc) {
-          esc = false;
-        } else if (ch === "\\") {
-          esc = true;
-        } else if (ch === '"') {
-          inStr = false;
-        }
+        if (esc) esc = false;
+        else if (ch === "\\") esc = true;
+        else if (ch === '"') inStr = false;
       } else {
-        if (ch === '"') {
-          inStr = true;
-        } else if (ch === "{") {
-          depth++;
-        } else if (ch === "}") {
+        if (ch === '"') inStr = true;
+        else if (ch === "{") depth++;
+        else if (ch === "}") {
           depth--;
           if (depth === 0) {
             try {
@@ -109,6 +102,21 @@ export async function onRequestGet() {
       extractJsonAfterMarker(html, "var ytInitialData =") ||
       extractJsonAfterMarker(html, 'window["ytInitialData"] =');
 
+    const pushItem = (vid, rawTitle, date, isShort) => {
+      if (!vid || !/^[A-Za-z0-9_-]{11}$/.test(vid) || seen.has(vid) || items.length >= 8) return;
+      seen.add(vid);
+      const t = cleanTitle(rawTitle || "이레가든빌리지 영상");
+      const shortFlag = Boolean(isShort || forceShort || /#shorts|쇼츠/i.test(rawTitle || ""));
+      items.push({
+        videoId: vid,
+        title: t,
+        date: date || "",
+        isShort: shortFlag,
+        url: shortFlag ? `https://www.youtube.com/shorts/${vid}` : `https://www.youtube.com/watch?v=${vid}`,
+        thumbnail: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`
+      });
+    };
+
     if (data) {
       const walk = (node) => {
         if (!node || typeof node !== "object" || items.length >= 8) return;
@@ -122,61 +130,31 @@ export async function onRequestGet() {
           const vid =
             vm?.onTap?.innertubeCommand?.reelWatchEndpoint?.videoId ||
             vm?.entityId?.replace(/^shorts-shelf-item-/, "");
-          const rawTitle =
+          const title =
             vm?.overlayMetadata?.primaryText?.content ||
-            vm?.accessibilityText?.split(",")[0] ||
-            "이레가든빌리지 쇼츠";
-          if (vid && /^[A-Za-z0-9_-]{11}$/.test(vid) && !seen.has(vid)) {
-            seen.add(vid);
-            items.push({
-              videoId: vid,
-              title: cleanTitle(rawTitle),
-              date: "",
-              isShort: true,
-              url: `https://www.youtube.com/shorts/${vid}`,
-              thumbnail: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`
-            });
-          }
+            vm?.accessibilityText?.split(",")[0];
+          pushItem(vid, title, "", true);
         }
 
-        if (node.reelItemRenderer && node.reelItemRenderer.videoId) {
+        if (node.reelItemRenderer?.videoId) {
           const r = node.reelItemRenderer;
-          const vid = r.videoId;
-          const rawTitle = r?.headline?.simpleText || "이레가든빌리지 쇼츠";
-          if (!seen.has(vid)) {
-            seen.add(vid);
-            items.push({
-              videoId: vid,
-              title: cleanTitle(rawTitle),
-              date: "",
-              isShort: true,
-              url: `https://www.youtube.com/shorts/${vid}`,
-              thumbnail: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`
-            });
-          }
+          pushItem(r.videoId, r?.headline?.simpleText, "", true);
         }
 
-        if (node.videoRenderer && node.videoRenderer.videoId) {
-          const v = node.videoRenderer;
-          const vid = v.videoId;
-          const rawTitle =
-            v?.title?.runs?.map((r) => r.text).join("") ||
-            v?.title?.simpleText ||
-            "이레가든빌리지 영상";
-          const pubText = v?.publishedTimeText?.simpleText || "";
-          const isShort = forceShort || /#shorts|쇼츠/i.test(rawTitle);
-          if (!seen.has(vid)) {
-            seen.add(vid);
-            items.push({
-              videoId: vid,
-              title: cleanTitle(rawTitle),
-              date: pubText,
-              isShort,
-              url: isShort
-                ? `https://www.youtube.com/shorts/${vid}`
-                : `https://www.youtube.com/watch?v=${vid}`,
-              thumbnail: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`
-            });
+        if (node.lockupViewModel?.contentId) {
+          const lm = node.lockupViewModel;
+          const title = lm?.metadata?.lockupMetadataViewModel?.title?.content;
+          pushItem(lm.contentId, title, "", forceShort);
+        }
+
+        for (const key of ["videoRenderer", "gridVideoRenderer", "compactVideoRenderer"]) {
+          if (node[key]?.videoId) {
+            const v = node[key];
+            const title =
+              v?.title?.runs?.map((r) => r.text).join("") ||
+              v?.title?.simpleText;
+            const pubText = v?.publishedTimeText?.simpleText || "";
+            pushItem(v.videoId, title, pubText, forceShort);
           }
         }
 
@@ -192,10 +170,10 @@ export async function onRequestGet() {
 
   const errors = [];
 
-  // 1 & 2. Try YouTube Atom RSS endpoints
+  // 1 & 2. Try YouTube Atom RSS endpoints with verified Channel ID (UCa9UYE9Rv1y0dvUfHblF4rQ)
   for (const rssUrl of [
-    `https://www.youtube.com/feeds/videos.xml?playlist_id=${UPLOADS_PLAYLIST_ID}`,
-    `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`
+    `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`,
+    `https://www.youtube.com/feeds/videos.xml?playlist_id=${UPLOADS_PLAYLIST_ID}`
   ]) {
     try {
       const res = await fetch(rssUrl, { headers: BROWSER_HEADERS });

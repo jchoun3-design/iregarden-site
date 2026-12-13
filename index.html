@@ -288,6 +288,12 @@
 
   <!-- 기존 이레가든빌리지 감성을 계승한 미니멀 상단 메뉴 -->
   <header class="sticky top-0 z-40 bg-ground/92 backdrop-blur-md border-b hairline">
+    <div class="bg-moss text-ground text-[11px] tracking-[0.02em]">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 py-1.5 flex items-center justify-between gap-3">
+        <span class="truncate">월–토 09:00–19:00 정상영업 · <strong class="font-medium text-ground">매주 일요일 정기휴무</strong></span>
+        <button type="button" data-open-inquiry="planterior" data-inquiry-source="top_bar" class="shrink-0 underline underline-offset-4 hover:opacity-80 transition-opacity">통합 상담 · 견적</button>
+      </div>
+    </div>
     <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
       <button type="button" data-nav="home" class="nav-trigger text-left shrink-0">
         <div class="font-latin text-lg sm:text-xl tracking-[0.18em] uppercase text-ink font-medium">IREGARDENVILLAGE</div>
@@ -341,6 +347,15 @@
           <p class="text-sm text-muted leading-relaxed font-light pt-1">
             농업회사법인 조은플라워(주)가 운영하는 김포의 복합식물문화공간입니다. 대형 식물 마켓과 미니식물원 콘셉트의 디자인 정원, 스마트팜을 둘러보며 잠시의 여유와 재충전을 경험해 보세요.
           </p>
+          <div class="pt-3 flex flex-wrap items-center gap-2.5">
+            <button type="button" data-nav="flower" class="nav-trigger inline-flex items-center gap-2 px-5 py-2.5 bg-ink text-ground text-xs sm:text-sm font-medium hover:bg-moss transition-colors">
+              <span>꽃·식물 주문 및 예약</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+            <button type="button" data-open-inquiry="planterior" data-inquiry-source="hero_cta" class="inline-flex items-center gap-2 px-5 py-2.5 border border-ink text-ink text-xs sm:text-sm font-medium hover:bg-surface transition-colors">
+              <span>정원 시공 · 단체 클래스 상담</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -380,6 +395,42 @@
         </button>
       </div>
 
+      <!-- 고단가 B2B · 정원 시공(제이조은) · 단체/아카데미 통합 상담 안내 -->
+      <div class="border hairline bg-surface/65 p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+          <div class="space-y-2 max-w-2xl">
+            <p class="text-[11px] tracking-[0.18em] uppercase text-moss font-medium">J.CHOUN PLANTERIOR &amp; B2B CONSULTATION</p>
+            <h2 class="font-editorial text-xl sm:text-2xl text-ink leading-snug">정원 리모델링 · 공간 플랜테리어 · 단체 교육 통합 상담</h2>
+            <p class="text-xs sm:text-sm text-muted font-light leading-relaxed">
+              40년 백년가게 · 6차산업 인증 · 농촌교육농장(당일 최대 30명)의 전문성과 식물공간디자인기업 <strong>제이조은(J.Choun)</strong>의 수도권 시공 노하우로 공간과 목적에 맞는 맞춤 솔루션을 제안합니다.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 shrink-0">
+            <button type="button" data-open-inquiry="planterior" data-inquiry-source="home_b2b" class="inline-flex items-center gap-2 px-4 py-2.5 bg-moss text-ground text-xs font-medium hover:bg-ink transition-colors">
+              <span>시공 · 플랜테리어 견적 상담</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+            <button type="button" data-open-inquiry="class" data-inquiry-source="home_b2b" class="inline-flex items-center gap-2 px-4 py-2.5 border border-ink/25 bg-ground text-ink text-xs font-medium hover:border-ink transition-colors">
+              <span>단체 클래스 · 아카데미 문의</span>
+            </button>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-4 border-t hairline pt-5 text-xs">
+          <div class="space-y-1">
+            <div class="text-moss font-medium">단독주택 · 상업공간 정원 시공</div>
+            <p class="text-muted font-light leading-relaxed">부분 화단·실내 플랜테리어부터 단독주택·카페 전체 리모델링까지 현장 진단 후 투명한 견적 제안 (디자인 문의 070-4177-1650)</p>
+          </div>
+          <div class="space-y-1">
+            <div class="text-moss font-medium">학교 · 기관 단체 클래스 &amp; S2B</div>
+            <p class="text-muted font-light leading-relaxed">농촌진흥청 품질인증 교육농장(당일 최대 30명) · 학교장터(S2B) · 교사 및 기업 힐링 원데이 클래스 운영</p>
+          </div>
+          <div class="space-y-1">
+            <div class="text-moss font-medium">가든디자이너 아카데미</div>
+            <p class="text-muted font-light leading-relaxed">민간자격증 2급 · 1급 · Master · 창업반 1:1 및 소그룹 집중 과정 상시 상담</p>
+          </div>
+        </div>
+      </div>
+
       <!-- 살아있는 홈페이지: 유튜브 쇼츠 자동 연동 -->
       <div id="homeShortsSection" class="hidden border-t hairline pt-12">
         <div class="flex items-baseline justify-between mb-6 gap-4">
@@ -405,7 +456,7 @@
             <h2 class="font-editorial text-xl text-ink mt-1">이레가든빌리지 최근 소식</h2>
           </div>
           <button type="button" data-nav="news" class="nav-trigger text-xs text-muted hover:text-ink underline underline-offset-4">
-            전체 소식 · 글 올리기
+            전체 소식 보기
           </button>
         </div>
 
@@ -596,6 +647,10 @@
         <p id="shopSubDesc" class="text-sm text-muted leading-relaxed font-light">
           원하시는 컬러와 가격대에 맞춰 오랜 경력의 플로리스트가 정성껏 제작합니다. 꽃다발과 꽃바구니 상품은 네이버 예약 또는 전화로 간편하게 주문하실 수 있습니다.
         </p>
+        <div class="border hairline bg-surface/70 px-4 py-3 text-xs text-ink/90 leading-relaxed flex items-start gap-2.5">
+          <i data-lucide="calendar-clock" class="w-4 h-4 text-moss shrink-0 mt-0.5"></i>
+          <span><strong>월–토 09:00–19:00 정상영업 · 매주 일요일 정기휴무</strong>입니다. 일요일에 필요한 기념일·행사 꽃다발과 선물 화분은 <strong>토요일 사전 픽업·예약</strong>으로 정성껏 준비해 드립니다.</span>
+        </div>
       </div>
 
       <!-- FLOWER / PLANT 서브 탭 -->
@@ -930,6 +985,10 @@
           단체 체험 예약 및 가든디자이너 양성과정 일정 상담은 전화 또는 이메일로 문의해 주세요.
         </div>
         <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <button type="button" data-open-inquiry="class" data-inquiry-source="class_view" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-moss text-ground text-xs sm:text-sm font-medium hover:bg-ink transition-colors">
+            <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+            <span>단체 · 아카데미 간편 상담</span>
+          </button>
           <a href="tel:031-982-1650" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-ink text-ground text-xs sm:text-sm font-medium hover:bg-moss transition-colors">
             <i data-lucide="phone" class="w-4 h-4"></i>
             <span>전화 문의 031-982-1650</span>
@@ -954,47 +1013,21 @@
         </div>
 
         <div class="flex items-center gap-3">
-          <button id="toggleAddNewsBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs border border-ink text-ink hover:bg-ink hover:text-ground transition-colors">
-            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-            <span>새 소식 추가</span>
-          </button>
-          <a href="https://m.blog.naver.com/ire-garden" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-muted hover:text-ink underline underline-offset-4">
-            <span>네이버 블로그</span>
+          <a href="https://m.blog.naver.com/ire-garden" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs border hairline text-ink hover:border-ink transition-colors">
+            <span>네이버 공식 블로그</span>
             <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
           </a>
         </div>
       </div>
 
-      <!-- 운영자용 초간단 새 소식 등록 폼 (블로그 글 링크 붙여넣기만으로 활성화) -->
-      <form id="addNewsForm" class="hidden border hairline bg-surface/60 p-5 sm:p-6 space-y-4">
-        <div class="flex items-center justify-between">
-          <div class="text-xs font-medium text-ink">블로그 글이나 매장 근황을 바로 추가해 보세요 (브라우저에 임시 저장)</div>
-          <button id="closeAddNewsBtn" type="button" class="text-xs text-muted hover:text-ink">닫기</button>
-        </div>
-        <div class="grid sm:grid-cols-3 gap-3">
-          <select id="newsCategoryInput" class="px-3 py-2 text-xs bg-ground border hairline text-ink focus:outline-none focus:border-ink">
-            <option value="이레가든빌리지 일상">이레가든빌리지 일상</option>
-            <option value="가드닝 클래스">가드닝 클래스</option>
-            <option value="식물도감">식물도감</option>
-            <option value="공지사항">공지사항</option>
-          </select>
-          <input id="newsDateInput" type="date" value="2026-12-09" class="px-3 py-2 text-xs bg-ground border hairline text-ink focus:outline-none focus:border-ink" />
-          <input id="newsUrlInput" type="url" placeholder="네이버 블로그 글 주소 (선택)" class="px-3 py-2 text-xs bg-ground border hairline text-ink focus:outline-none focus:border-ink" />
-        </div>
-        <input id="newsTitleInput" type="text" required placeholder="소식 제목 (예: 12월 겨울 실내식물 포인세티아·시클라멘 입고 안내)" class="w-full px-3 py-2.5 text-sm bg-ground border hairline text-ink focus:outline-none focus:border-ink" />
-        <textarea id="newsSummaryInput" rows="2" required placeholder="짧은 요약 1~2줄 (AI 검색과 방문객이 한눈에 볼 수 있게 적어주세요)" class="w-full px-3 py-2 text-xs sm:text-sm bg-ground border hairline text-ink focus:outline-none focus:border-ink"></textarea>
-        <div class="flex justify-end">
-          <button type="submit" class="px-5 py-2 bg-ink text-ground text-xs font-medium hover:bg-moss transition-colors">홈페이지에 반영하기</button>
-        </div>
-      </form>
-
       <!-- 카테고리 필터 -->
       <div class="flex flex-wrap gap-2 text-xs" id="newsFilters">
         <button type="button" data-news-cat="전체" class="news-filter px-3 py-1.5 border border-ink bg-ink text-ground">전체</button>
-        <button type="button" data-news-cat="공지사항" class="news-filter px-3 py-1.5 border hairline text-muted hover:text-ink">공지사항</button>
-        <button type="button" data-news-cat="이레가든빌리지 일상" class="news-filter px-3 py-1.5 border hairline text-muted hover:text-ink">이레가든빌리지 일상</button>
+        <button type="button" data-news-cat="정원·플랜테리어" class="news-filter px-3 py-1.5 border hairline text-muted hover:text-ink">정원·플랜테리어</button>
         <button type="button" data-news-cat="가드닝 클래스" class="news-filter px-3 py-1.5 border hairline text-muted hover:text-ink">가드닝 클래스</button>
+        <button type="button" data-news-cat="플라워" class="news-filter px-3 py-1.5 border hairline text-muted hover:text-ink">플라워</button>
         <button type="button" data-news-cat="식물도감" class="news-filter px-3 py-1.5 border hairline text-muted hover:text-ink">식물도감</button>
+        <button type="button" data-news-cat="이레가든빌리지 일상" class="news-filter px-3 py-1.5 border hairline text-muted hover:text-ink">이레가든빌리지 일상</button>
       </div>
 
       <div id="newsList" class="divide-y divide-stone-200/80 border-t border-b hairline">
@@ -1065,18 +1098,18 @@
   </main>
 
   <!-- 절제된 푸터 -->
-  <footer class="border-t hairline mt-12 text-[11px] text-muted">
+  <footer class="border-t hairline mt-12 pb-20 sm:pb-16 text-[11px] text-muted">
     <div class="max-w-5xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row justify-between gap-4">
       <div class="space-y-1 leading-relaxed">
         <div class="text-ink font-medium">농업회사법인 조은플라워(주) · 이레가든빌리지</div>
         <div>대표이사 김방석 | 사업자등록번호 877-81-00016 | 통신판매업 제 2015-경기김포-0405 호</div>
-        <div>경기도 김포시 양촌읍 대명항로 46 | <a href="tel:031-982-1650" class="text-ink hover:underline underline-offset-2">대표전화 031-982-1650</a> | 월–토 09:00–19:00 (매주 일요일 정기휴무)</div>
+        <div>경기도 김포시 양촌읍 대명항로 46 | <a href="tel:031-982-1650" class="text-ink hover:underline underline-offset-2">대표전화 031-982-1650</a> | <a href="tel:070-4177-1650" class="text-ink hover:underline underline-offset-2">시공·디자인 070-4177-1650</a> | 월–토 09:00–19:00 (매주 일요일 정기휴무)</div>
       </div>
       <div class="flex items-end gap-4">
+        <button type="button" data-open-inquiry="planterior" data-inquiry-source="footer" class="hover:text-ink underline underline-offset-4">통합 상담</button>
         <a href="https://m.blog.naver.com/ire-garden" target="_blank" rel="noopener noreferrer" class="hover:text-ink">Blog</a>
         <a href="https://pf.kakao.com/_hayxaxj" target="_blank" rel="noopener noreferrer" class="hover:text-ink">Kakao</a>
         <a href="https://www.youtube.com/@iregardenvillage" target="_blank" rel="noopener noreferrer" class="hover:text-ink">YouTube</a>
-        <button id="openGeoModalFooter" type="button" class="hover:text-ink underline underline-offset-4">GEO JSON-LD</button>
       </div>
     </div>
   </footer>
@@ -1156,29 +1189,170 @@
     </div>
   </div>
 
-  <!-- GEO JSON-LD 확인 모달 (푸터에서 필요할 때만 열람) -->
-  <div id="geoModal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="geoModalTitle">
-    <div class="bg-ground max-w-2xl w-full max-h-[82vh] flex flex-col border hairline shadow-xl overflow-hidden">
-      <div class="px-6 py-4 border-b hairline flex items-center justify-between">
-        <div>
-          <h3 id="geoModalTitle" class="font-editorial text-base text-ink">AI 검색(GEO) 구조화 데이터</h3>
-          <p class="text-xs text-muted mt-0.5">일요일 정기휴무 · 꽃다발/꽃바구니 네이버 예약 · 단체 클래스 전화 문의 반영</p>
+  <!-- 블로그 소식 인페이지 미리보기 모달 (외부 이탈 방지) -->
+  <div id="newsPreviewModal" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="newsPreviewTitle">
+    <div class="relative w-full max-w-lg bg-ground border hairline shadow-2xl overflow-hidden">
+      <div class="h-1 w-full bg-moss"></div>
+      <div class="px-6 pt-6 pb-5 space-y-4">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex items-center gap-2.5 text-[11px]">
+            <span id="newsPreviewCategory" class="text-moss font-medium"></span>
+            <span class="text-muted">·</span>
+            <span id="newsPreviewDate" class="text-muted"></span>
+          </div>
+          <button id="newsPreviewCloseBtn" type="button" aria-label="닫기" class="p-1 -mr-1 text-muted hover:text-ink transition-colors">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
         </div>
-        <button id="closeGeoModal" type="button" aria-label="닫기" class="p-1 text-muted hover:text-ink">
+        <h3 id="newsPreviewTitle" class="font-editorial text-lg sm:text-xl text-ink leading-snug"></h3>
+        <p id="newsPreviewExcerpt" class="text-xs sm:text-sm text-muted font-light leading-relaxed max-h-[42vh] overflow-y-auto"></p>
+        <div class="border-t hairline pt-4 flex flex-col sm:flex-row gap-2.5">
+          <a id="newsPreviewExternalLink" href="https://m.blog.naver.com/ire-garden" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-ink text-ground text-xs font-medium hover:bg-moss transition-colors">
+            <span>네이버 블로그 원문 전체 보기</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </a>
+          <button id="newsPreviewConsultBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 border hairline text-ink text-xs font-medium hover:border-ink transition-colors">
+            <span>관련 상담 · 견적 문의</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 통합 상담 · 사전 견적 선별 모달 -->
+  <div id="inquiryModal" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="inquiryModalTitle">
+    <div class="relative w-full max-w-xl max-h-[90vh] bg-ground border hairline shadow-2xl flex flex-col overflow-hidden">
+      <div class="h-1.5 w-full bg-moss shrink-0"></div>
+      <div class="px-5 sm:px-6 py-4 border-b hairline flex items-center justify-between gap-4 shrink-0">
+        <div>
+          <p class="text-[10px] font-latin tracking-[0.18em] uppercase text-moss">UNIFIED CONSULTATION</p>
+          <h3 id="inquiryModalTitle" class="font-editorial text-lg sm:text-xl text-ink mt-0.5">이레가든빌리지 통합 상담 · 견적</h3>
+        </div>
+        <button id="inquiryCloseBtn" type="button" aria-label="닫기" class="p-1.5 text-muted hover:text-ink transition-colors">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <div class="p-5 overflow-y-auto flex-1 bg-ink text-stone-200 text-xs font-mono leading-relaxed">
-        <pre id="geoJsonPreview" class="whitespace-pre-wrap break-all"></pre>
+
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1">
+        <!-- 4대 문의 유형 탭 -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs" role="tablist" aria-label="문의 유형">
+          <button type="button" data-inq-type="flower" class="inq-type-btn px-2.5 py-2 border hairline text-muted hover:text-ink text-center transition-colors">꽃다발 · 화분</button>
+          <button type="button" data-inq-type="planterior" class="inq-type-btn px-2.5 py-2 border border-ink bg-ink text-ground text-center transition-colors">정원 · 시공</button>
+          <button type="button" data-inq-type="class" class="inq-type-btn px-2.5 py-2 border hairline text-muted hover:text-ink text-center transition-colors">단체 클래스</button>
+          <button type="button" data-inq-type="academy" class="inq-type-btn px-2.5 py-2 border hairline text-muted hover:text-ink text-center transition-colors">아카데미</button>
+        </div>
+
+        <!-- 유형별 사전 안내 및 예산·규모 가이드 -->
+        <div id="inqGuideBox" class="border hairline bg-surface/75 px-4 py-3 text-xs text-ink/90 leading-relaxed"></div>
+
+        <!-- 간결한 사전 정보 입력 -->
+        <div class="grid sm:grid-cols-2 gap-3 text-xs">
+          <label class="space-y-1">
+            <span class="text-muted block">세부 항목 / 규모</span>
+            <select id="inqScaleSelect" class="w-full px-3 py-2 bg-ground border hairline text-ink focus:outline-none focus:border-ink"></select>
+          </label>
+          <label class="space-y-1">
+            <span class="text-muted block">예상 예산 구간</span>
+            <select id="inqBudgetSelect" class="w-full px-3 py-2 bg-ground border hairline text-ink focus:outline-none focus:border-ink"></select>
+          </label>
+          <label class="space-y-1">
+            <span class="text-muted block">지역 / 공간명 (또는 기관명)</span>
+            <input id="inqLocationInput" type="text" placeholder="예: 김포 운양동 단독주택 / OO초 25명" class="w-full px-3 py-2 bg-ground border hairline text-ink focus:outline-none focus:border-ink" />
+          </label>
+          <label class="space-y-1">
+            <span class="text-muted block">희망 일정 (일요일 휴무)</span>
+            <input id="inqDateInput" type="text" placeholder="예: 12월 셋째 주 / 토요일 사전 픽업" class="w-full px-3 py-2 bg-ground border hairline text-ink focus:outline-none focus:border-ink" />
+          </label>
+        </div>
+
+        <label class="space-y-1 block text-xs">
+          <span class="text-muted block">추가 요청 사항 (선택)</span>
+          <textarea id="inqNoteInput" rows="2" placeholder="원하시는 분위기, 사진 첨부 예정 여부, 연락처 등을 간단히 적어주세요." class="w-full px-3 py-2 bg-ground border hairline text-ink focus:outline-none focus:border-ink"></textarea>
+        </label>
+
+        <!-- 자동 생성 상담 요약 -->
+        <div class="border hairline bg-surface/50 p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] text-muted">
+            <span>전송될 상담 요약</span>
+            <button id="inqCopyOnlyBtn" type="button" class="text-ink underline underline-offset-2 hover:text-moss">요약만 복사</button>
+          </div>
+          <pre id="inqSummaryPreview" class="text-[11px] text-ink/90 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+        </div>
       </div>
-      <div class="px-6 py-3.5 border-t hairline flex justify-end">
-        <button id="copyGeoJsonBtn" type="button" class="px-4 py-2 bg-ink text-ground text-xs hover:bg-moss transition-colors">JSON-LD 복사</button>
+
+      <!-- 하단 원클릭 연결 버튼 -->
+      <div class="px-5 sm:px-6 py-4 border-t hairline bg-surface/40 flex flex-col sm:flex-row gap-2 shrink-0">
+        <button id="inqKakaoBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-moss text-ground text-xs font-medium hover:bg-ink transition-colors">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>요약 복사 후 카카오톡 상담</span>
+        </button>
+        <a id="inqEmailBtn" href="mailto:chounflower@naver.com" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 border hairline bg-ground text-ink text-xs font-medium hover:border-ink transition-colors">
+          <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+          <span>이메일 전송</span>
+        </a>
+        <a id="inqPhoneBtn" href="tel:070-4177-1650" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 border hairline bg-ground text-ink text-xs font-medium hover:border-ink transition-colors">
+          <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+          <span id="inqPhoneLabel">070-4177-1650</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모바일 · PC 하단 고정 플로팅 CTA 바 -->
+  <div id="floatingCtaBar" class="fixed bottom-0 inset-x-0 z-40 bg-ground/95 backdrop-blur-md border-t hairline shadow-[0_-4px_20px_rgba(28,29,27,0.06)]">
+    <div class="max-w-5xl mx-auto px-3 sm:px-8 py-2 sm:py-2.5">
+      <!-- 모바일 4분할 바 -->
+      <div class="grid grid-cols-4 gap-1.5 sm:hidden text-[11px] font-medium">
+        <a href="https://m.place.naver.com/place/1512253288/ticket?entry=pll&bk_query=%EC%9D%B4%EB%A0%88%EA%B0%80%EB%93%A0" target="_blank" rel="noopener noreferrer" data-floating-cta="naver_booking" class="flex flex-col items-center justify-center gap-0.5 py-1.5 bg-moss text-ground">
+          <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
+          <span>네이버예약</span>
+        </a>
+        <button type="button" data-open-inquiry="planterior" data-inquiry-source="floating_bar" data-floating-cta="unified_inquiry" class="flex flex-col items-center justify-center gap-0.5 py-1.5 bg-ink text-ground">
+          <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i>
+          <span>견적·상담</span>
+        </button>
+        <a href="https://pf.kakao.com/_hayxaxj" target="_blank" rel="noopener noreferrer" data-floating-cta="kakao_chat" class="flex flex-col items-center justify-center gap-0.5 py-1.5 border hairline text-ink bg-ground">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+          <span>카톡상담</span>
+        </a>
+        <a href="tel:031-982-1650" data-floating-cta="phone_call" class="flex flex-col items-center justify-center gap-0.5 py-1.5 border hairline text-ink bg-ground">
+          <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+          <span>전화문의</span>
+        </a>
+      </div>
+
+      <!-- PC 가로 바 -->
+      <div class="hidden sm:flex items-center justify-between gap-4">
+        <div class="text-xs text-muted flex items-center gap-2 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-moss shrink-0"></span>
+          <span class="truncate"><strong class="text-ink font-medium">월–토 09:00–19:00</strong> · 매주 일요일 정기휴무 · 김포 양촌읍 대명항로 46</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0 text-xs font-medium">
+          <a href="https://m.place.naver.com/place/1512253288/ticket?entry=pll&bk_query=%EC%9D%B4%EB%A0%88%EA%B0%80%EB%93%A0" target="_blank" rel="noopener noreferrer" data-floating-cta="naver_booking" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-moss text-ground hover:bg-ink transition-colors">
+            <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
+            <span>네이버 예약</span>
+          </a>
+          <button type="button" data-open-inquiry="planterior" data-inquiry-source="floating_bar" data-floating-cta="unified_inquiry" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-ink text-ground hover:bg-moss transition-colors">
+            <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i>
+            <span>통합 견적 · 상담</span>
+          </button>
+          <a href="https://pf.kakao.com/_hayxaxj" target="_blank" rel="noopener noreferrer" data-floating-cta="kakao_chat" class="inline-flex items-center gap-1.5 px-3 py-2 border hairline text-ink hover:border-ink transition-colors">
+            <span>카톡 상담</span>
+          </a>
+          <a href="tel:031-982-1650" data-floating-cta="phone_call" class="inline-flex items-center gap-1.5 px-3 py-2 border hairline text-ink hover:border-ink transition-colors">
+            <span>031-982-1650</span>
+          </a>
+          <a href="https://m.place.naver.com/place/1512253288/home?entry=pll&bk_query=%EC%9D%B4%EB%A0%88%EA%B0%80%EB%93%A0" target="_blank" rel="noopener noreferrer" data-floating-cta="naver_map" class="inline-flex items-center gap-1 px-3 py-2 border hairline text-muted hover:text-ink hover:border-ink transition-colors">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+            <span>길찾기</span>
+          </a>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- 토스트 -->
-  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 transition-opacity duration-200 bg-ink text-ground text-xs px-4 py-2.5 shadow-md">
+  <div id="toast" class="pointer-events-none fixed bottom-20 sm:bottom-20 left-1/2 -translate-x-1/2 z-50 opacity-0 transition-opacity duration-200 bg-ink text-ground text-xs px-4 py-2.5 shadow-md">
     완료되었습니다.
   </div>
 
@@ -1650,10 +1824,34 @@
       section.classList.remove("hidden");
     }
 
+    function captureUtmParams() {
+      try {
+        const sp = new URLSearchParams(window.location.search);
+        const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
+        const found = {};
+        let hasAny = false;
+        keys.forEach(k => {
+          const v = sp.get(k);
+          if (v) { found[k] = v; hasAny = true; }
+        });
+        if (hasAny) sessionStorage.setItem("iregarden_utm", JSON.stringify(found));
+      } catch (e) {}
+    }
+
+    function getStoredUtm() {
+      try {
+        const raw = sessionStorage.getItem("iregarden_utm");
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
     function trackGaEvent(eventName, params) {
       try {
         if (typeof window.gtag === "function") {
-          window.gtag("event", eventName, params || {});
+          const merged = Object.assign({}, getStoredUtm(), params || {});
+          window.gtag("event", eventName, merged);
         }
       } catch (e) {}
     }
@@ -1800,18 +1998,61 @@
         .replace(/"/g, "&quot;");
     }
 
+    function openNewsPreviewModal(item) {
+      if (!item) return;
+      const modal = document.getElementById("newsPreviewModal");
+      if (!modal) return;
+      document.getElementById("newsPreviewCategory").textContent = item.category || "이레가든빌리지 소식";
+      document.getElementById("newsPreviewDate").textContent = item.date || "";
+      document.getElementById("newsPreviewTitle").textContent = item.title || "";
+      const bodyText = item.excerpt || item.summary || "이레가든빌리지 공식 네이버 블로그에 등록된 소식입니다. 아래 버튼을 눌러 전체 사진과 상세 내용을 확인해 보세요.";
+      document.getElementById("newsPreviewExcerpt").textContent = bodyText;
+      const extLink = document.getElementById("newsPreviewExternalLink");
+      if (extLink) extLink.href = item.url || BLOG_HOME;
+
+      const consultBtn = document.getElementById("newsPreviewConsultBtn");
+      if (consultBtn) {
+        let targetType = "flower";
+        const cat = String(item.category || "");
+        if (cat.includes("정원") || cat.includes("플랜테리어")) targetType = "planterior";
+        else if (cat.includes("클래스")) targetType = "class";
+        consultBtn.dataset.previewConsultType = targetType;
+      }
+
+      trackGaEvent("blog_preview_open", {
+        blog_title: item.title || "",
+        blog_category: item.category || ""
+      });
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeNewsPreviewModal() {
+      const modal = document.getElementById("newsPreviewModal");
+      if (modal) modal.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
     function renderNews() {
       const homeList = document.getElementById("homeNewsList");
       const topThree = state.newsItems.slice(0, 3);
-      homeList.innerHTML = topThree.map(item => `
-        <a href="${escapeHtml(item.url || BLOG_HOME)}" target="_blank" rel="noopener noreferrer" class="group py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 hover:bg-surface/40 transition-colors px-1">
-          <div class="flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-4">
-            <span class="text-[11px] text-moss font-medium shrink-0 w-24">${escapeHtml(item.category)}</span>
-            <span class="text-sm text-ink group-hover:underline underline-offset-4">${escapeHtml(item.title)}</span>
+      homeList.innerHTML = topThree.map((item, idx) => `
+        <button type="button" data-news-preview-home="${idx}" class="w-full text-left group py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 hover:bg-surface/40 transition-colors px-1">
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-4 min-w-0">
+            <span class="text-[11px] text-moss font-medium shrink-0 w-28">${escapeHtml(item.category || "이레가든 소식")}</span>
+            <span class="text-sm text-ink group-hover:underline underline-offset-4 truncate">${escapeHtml(item.title || "")}</span>
           </div>
-          <span class="text-[11px] text-muted shrink-0">${escapeHtml(item.date)}</span>
-        </a>
+          <span class="text-[11px] text-muted shrink-0">${escapeHtml(item.date || "")}</span>
+        </button>
       `).join("");
+
+      homeList.querySelectorAll("[data-news-preview-home]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = topThree[Number(btn.dataset.newsPreviewHome)];
+          if (item) openNewsPreviewModal(item);
+        });
+      });
 
       const fullList = document.getElementById("newsList");
       const filtered = state.newsCategory === "전체"
@@ -1820,24 +2061,34 @@
 
       fullList.innerHTML = filtered.length === 0
         ? `<div class="py-10 text-center text-xs text-muted">해당 분류의 소식이 아직 없습니다.</div>`
-        : filtered.map(item => `
+        : filtered.map((item, idx) => {
+            const safeSummary = (item.summary && item.summary !== "undefined") ? item.summary : "";
+            return `
           <article class="py-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div class="space-y-1.5 max-w-2xl">
               <div class="flex items-center gap-3 text-[11px]">
-                <span class="text-moss font-medium">${escapeHtml(item.category)}</span>
-                <span class="text-muted">${escapeHtml(item.date)}</span>
+                <span class="text-moss font-medium">${escapeHtml(item.category || "이레가든 소식")}</span>
+                <span class="text-muted">${escapeHtml(item.date || "")}</span>
               </div>
               <h3 class="font-editorial text-base sm:text-lg text-ink">
-                <a href="${escapeHtml(item.url || BLOG_HOME)}" target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">${escapeHtml(item.title)}</a>
+                <button type="button" data-news-preview-full="${idx}" class="text-left hover:underline underline-offset-4">${escapeHtml(item.title || "")}</button>
               </h3>
-              <p class="text-xs sm:text-sm text-muted font-light leading-relaxed">${escapeHtml(item.summary)}</p>
+              ${safeSummary ? `<p class="text-xs sm:text-sm text-muted font-light leading-relaxed">${escapeHtml(safeSummary)}</p>` : ""}
             </div>
-            <a href="${escapeHtml(item.url || BLOG_HOME)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-muted hover:text-ink shrink-0 pt-1">
-              <span>원문 보기</span>
+            <button type="button" data-news-preview-full="${idx}" class="inline-flex items-center gap-1 text-xs text-muted hover:text-ink shrink-0 pt-1">
+              <span>요약 · 원문 보기</span>
               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-            </a>
+            </button>
           </article>
-        `).join("");
+        `;
+          }).join("");
+
+      fullList.querySelectorAll("[data-news-preview-full]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = filtered[Number(btn.dataset.newsPreviewFull)];
+          if (item) openNewsPreviewModal(item);
+        });
+      });
 
       if (window.lucide) window.lucide.createIcons();
     }
@@ -1884,43 +2135,7 @@
         renderNews();
       });
 
-      const addNewsForm = document.getElementById("addNewsForm");
-      document.getElementById("toggleAddNewsBtn").addEventListener("click", () => {
-        addNewsForm.classList.toggle("hidden");
-      });
-      document.getElementById("closeAddNewsBtn").addEventListener("click", () => {
-        addNewsForm.classList.add("hidden");
-      });
 
-      addNewsForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const title = document.getElementById("newsTitleInput").value.trim();
-        const summary = document.getElementById("newsSummaryInput").value.trim();
-        const category = document.getElementById("newsCategoryInput").value;
-        const date = document.getElementById("newsDateInput").value || "2026-12-09";
-        const url = document.getElementById("newsUrlInput").value.trim() || BLOG_HOME;
-        if (!title || !summary) return;
-
-        state.newsItems.unshift({
-          id: "n-" + Date.now(),
-          category,
-          date,
-          title,
-          summary,
-          url
-        });
-        saveNews(state.newsItems);
-        state.newsCategory = "전체";
-        document.querySelectorAll(".news-filter").forEach(b => {
-          const active = b.dataset.newsCat === "전체";
-          b.className = `news-filter px-3 py-1.5 border ${active ? 'border-ink bg-ink text-ground' : 'hairline text-muted hover:text-ink'}`;
-        });
-        renderNews();
-        addNewsForm.reset();
-        document.getElementById("newsDateInput").value = "2026-12-09";
-        addNewsForm.classList.add("hidden");
-        showToast("새 소식이 HOME과 NEWS에 반영되었습니다.");
-      });
 
       document.getElementById("faqList").addEventListener("click", (e) => {
         const btn = e.target.closest(".faq-toggle");
@@ -1961,26 +2176,216 @@
         copyText("경기도 김포시 양촌읍 대명항로 46", "주소가 복사되었습니다.");
       });
 
-      const geoModal = document.getElementById("geoModal");
-      const geoPreview = document.getElementById("geoJsonPreview");
-      const rawJsonLd = document.getElementById("geo-jsonld").textContent.trim();
-      let formattedJsonLd = rawJsonLd;
-      try {
-        formattedJsonLd = JSON.stringify(JSON.parse(rawJsonLd), null, 2);
-      } catch (e) {}
-      geoPreview.textContent = formattedJsonLd;
+      // 통합 상담 · 사전 견적 선별 모달 로직
+      const INQUIRY_CONFIG = {
+        flower: {
+          label: "꽃다발 · 꽃바구니 · 화분 주문",
+          phone: "031-982-1650",
+          guide: "매주 일요일은 정기휴무입니다. 일요일에 필요한 기념일·행사 꽃다발과 선물 화분은 <strong>토요일 사전 픽업·예약</strong>으로 준비해 드립니다.",
+          scales: ["꽃다발 (졸업·기념일·선물)", "꽃바구니 (축하·감사)", "대형 관엽 화분 (개업·승진·집들이)", "동양란 · 서양란 / 오브제 화환"],
+          budgets: ["5만~10만 원", "10만~20만 원", "20만~30만 원", "30만 원 이상 / 상담 후 결정"]
+        },
+        planterior: {
+          label: "정원 리모델링 · 공간 플랜테리어 (제이조은)",
+          phone: "070-4177-1650",
+          guide: "식물공간디자인기업 <strong>제이조은(J.Choun)</strong>이 현장 진단부터 설계·시공까지 직접 진행합니다. 부분 화단·실내 플랜테리어는 300만 원대부터, 단독주택·상업공간 전체 리모델링은 1,000만 원 이상 규모로 맞춤 견적을 안내합니다.",
+          scales: ["단독주택 · 타운하우스 정원 리모델링", "카페 · 상업공간 · 오피스 플랜테리어", "식물벽(그린월) · 조화 · 시즌 공간연출", "화단 부분 조성 · 유지관리 상담"],
+          budgets: ["300만~1,000만 원 (부분·실내)", "1,000만~3,000만 원 (소·중형 정원)", "3,000만~6,000만 원+", "현장 진단 후 예산 협의"]
+        },
+        class: {
+          label: "단체 가드닝 클래스 · 농촌교육농장 (S2B)",
+          phone: "031-982-1650",
+          guide: "농촌진흥청 인증 <strong>농촌교육농장(당일 최대 30명 수용)</strong> 및 학교장터(S2B)·교사·기업 힐링 원데이 클래스를 운영합니다. 인원과 목적에 맞춰 커리큘럼과 견적서를 안내해 드립니다.",
+          scales: ["학교 · 유치원 · 공유학교 (10~30명)", "교사 · 공공기관 힐링 프로그램", "기업 워크숍 · 단체 원데이 클래스", "출강 · 외부 단체 체험 문의"],
+          budgets: ["50만~100만 원", "100만~200만 원", "200만 원 이상", "인원별 단가표 요청"]
+        },
+        academy: {
+          label: "가든디자이너 양성과정 (민간자격증 아카데미)",
+          phone: "031-982-1650",
+          guide: "민간자격증 발급기관으로서 <strong>2급 · 1급 · Master · 창업반</strong>을 1:1 또는 소그룹 집중 강의로 운영합니다.",
+          scales: ["가든디자이너 2급 자격반", "가든디자이너 1급 자격반", "Master 전문가 과정", "화원 · 플랜테리어 창업반"],
+          budgets: ["커리큘럼 · 수강료 안내 요청", "1:1 일정 맞춤 상담 희망", "소그룹 개강 일정 문의"]
+        }
+      };
 
-      document.getElementById("openGeoModalFooter").addEventListener("click", () => geoModal.classList.remove("hidden"));
-      document.getElementById("closeGeoModal").addEventListener("click", () => geoModal.classList.add("hidden"));
-      geoModal.addEventListener("click", (e) => {
-        if (e.target === geoModal) geoModal.classList.add("hidden");
+      let currentInqType = "planterior";
+      const inqModal = document.getElementById("inquiryModal");
+      const inqGuideBox = document.getElementById("inqGuideBox");
+      const inqScaleSelect = document.getElementById("inqScaleSelect");
+      const inqBudgetSelect = document.getElementById("inqBudgetSelect");
+      const inqLocationInput = document.getElementById("inqLocationInput");
+      const inqDateInput = document.getElementById("inqDateInput");
+      const inqNoteInput = document.getElementById("inqNoteInput");
+      const inqSummaryPreview = document.getElementById("inqSummaryPreview");
+      const inqEmailBtn = document.getElementById("inqEmailBtn");
+      const inqPhoneBtn = document.getElementById("inqPhoneBtn");
+      const inqPhoneLabel = document.getElementById("inqPhoneLabel");
+
+      function buildInquirySummary() {
+        const cfg = INQUIRY_CONFIG[currentInqType] || INQUIRY_CONFIG.planterior;
+        const lines = [
+          `[이레가든빌리지 상담 요청]`,
+          `• 문의 유형: ${cfg.label}`,
+          `• 세부 항목: ${inqScaleSelect ? inqScaleSelect.value : ""}`,
+          `• 예상 예산: ${inqBudgetSelect ? inqBudgetSelect.value : ""}`
+        ];
+        const loc = inqLocationInput ? inqLocationInput.value.trim() : "";
+        const dt = inqDateInput ? inqDateInput.value.trim() : "";
+        const note = inqNoteInput ? inqNoteInput.value.trim() : "";
+        if (loc) lines.push(`• 지역/기관: ${loc}`);
+        if (dt) lines.push(`• 희망 일정: ${dt}`);
+        if (note) lines.push(`• 추가 요청: ${note}`);
+        const text = lines.join("\n");
+        if (inqSummaryPreview) inqSummaryPreview.textContent = text;
+        if (inqEmailBtn) {
+          const subject = encodeURIComponent(`[이레가든빌리지] ${cfg.label} 문의`);
+          const body = encodeURIComponent(text);
+          inqEmailBtn.href = `mailto:chounflower@naver.com?subject=${subject}&body=${body}`;
+        }
+        return text;
+      }
+
+      function setInquiryType(type) {
+        currentInqType = INQUIRY_CONFIG[type] ? type : "planterior";
+        const cfg = INQUIRY_CONFIG[currentInqType];
+        document.querySelectorAll(".inq-type-btn").forEach(btn => {
+          const active = btn.dataset.inqType === currentInqType;
+          btn.className = `inq-type-btn px-2.5 py-2 border text-center transition-colors ${active ? "border-ink bg-ink text-ground" : "hairline text-muted hover:text-ink"}`;
+        });
+        if (inqGuideBox) inqGuideBox.innerHTML = cfg.guide;
+        if (inqScaleSelect) {
+          inqScaleSelect.innerHTML = cfg.scales.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+        }
+        if (inqBudgetSelect) {
+          inqBudgetSelect.innerHTML = cfg.budgets.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join("");
+        }
+        if (inqPhoneBtn) inqPhoneBtn.href = `tel:${cfg.phone}`;
+        if (inqPhoneLabel) inqPhoneLabel.textContent = cfg.phone;
+        buildInquirySummary();
+      }
+
+      function openInquiryModal(type, source) {
+        setInquiryType(type || "planterior");
+        if (inqModal) {
+          inqModal.classList.remove("hidden");
+          document.body.style.overflow = "hidden";
+          if (window.lucide) window.lucide.createIcons();
+        }
+        trackGaEvent("quote_inquiry_open", {
+          inquiry_type: currentInqType,
+          source: source || "direct"
+        });
+      }
+
+      function closeInquiryModal() {
+        if (inqModal) inqModal.classList.add("hidden");
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll("[data-open-inquiry]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          openInquiryModal(btn.dataset.openInquiry, btn.dataset.inquirySource || "button");
+        });
       });
-      document.getElementById("copyGeoJsonBtn").addEventListener("click", () => {
-        copyText(formattedJsonLd, "JSON-LD 코드가 복사되었습니다.");
+
+      document.querySelectorAll(".inq-type-btn").forEach(btn => {
+        btn.addEventListener("click", () => setInquiryType(btn.dataset.inqType));
+      });
+
+      [inqScaleSelect, inqBudgetSelect, inqLocationInput, inqDateInput, inqNoteInput].forEach(el => {
+        if (el) el.addEventListener("input", buildInquirySummary);
+        if (el) el.addEventListener("change", buildInquirySummary);
+      });
+
+      const inqCloseBtn = document.getElementById("inquiryCloseBtn");
+      if (inqCloseBtn) inqCloseBtn.addEventListener("click", closeInquiryModal);
+      if (inqModal) {
+        inqModal.addEventListener("click", (e) => {
+          if (e.target === inqModal) closeInquiryModal();
+        });
+      }
+
+      const inqCopyOnlyBtn = document.getElementById("inqCopyOnlyBtn");
+      if (inqCopyOnlyBtn) {
+        inqCopyOnlyBtn.addEventListener("click", () => {
+          copyText(buildInquirySummary(), "상담 요약이 복사되었습니다.");
+        });
+      }
+
+      const inqKakaoBtn = document.getElementById("inqKakaoBtn");
+      if (inqKakaoBtn) {
+        inqKakaoBtn.addEventListener("click", () => {
+          const text = buildInquirySummary();
+          copyText(text, "상담 요약이 복사되었습니다. 카카오톡 채팅창에 붙여넣어 주세요.");
+          trackGaEvent("quote_inquiry_submit", {
+            inquiry_type: currentInqType,
+            method: "kakao",
+            budget_range: inqBudgetSelect ? inqBudgetSelect.value : ""
+          });
+          setTimeout(() => {
+            window.open("https://pf.kakao.com/_hayxaxj", "_blank", "noopener,noreferrer");
+          }, 350);
+        });
+      }
+
+      if (inqEmailBtn) {
+        inqEmailBtn.addEventListener("click", () => {
+          buildInquirySummary();
+          trackGaEvent("quote_inquiry_submit", {
+            inquiry_type: currentInqType,
+            method: "email",
+            budget_range: inqBudgetSelect ? inqBudgetSelect.value : ""
+          });
+        });
+      }
+
+      if (inqPhoneBtn) {
+        inqPhoneBtn.addEventListener("click", () => {
+          trackGaEvent("quote_inquiry_submit", {
+            inquiry_type: currentInqType,
+            method: "phone",
+            budget_range: inqBudgetSelect ? inqBudgetSelect.value : ""
+          });
+        });
+      }
+
+      // 블로그 미리보기 모달 닫기 & 상담 연결
+      const newsPrevClose = document.getElementById("newsPreviewCloseBtn");
+      const newsPrevModal = document.getElementById("newsPreviewModal");
+      const newsPrevConsult = document.getElementById("newsPreviewConsultBtn");
+      if (newsPrevClose) newsPrevClose.addEventListener("click", closeNewsPreviewModal);
+      if (newsPrevModal) {
+        newsPrevModal.addEventListener("click", (e) => {
+          if (e.target === newsPrevModal) closeNewsPreviewModal();
+        });
+      }
+      if (newsPrevConsult) {
+        newsPrevConsult.addEventListener("click", () => {
+          const t = newsPrevConsult.dataset.previewConsultType || "flower";
+          closeNewsPreviewModal();
+          openInquiryModal(t, "blog_preview_modal");
+        });
+      }
+
+      // 하단 플로팅 바 GA4 클릭 추적
+      document.querySelectorAll("[data-floating-cta]").forEach(el => {
+        el.addEventListener("click", () => {
+          trackGaEvent("floating_cta_click", {
+            cta_name: el.dataset.floatingCta || ""
+          });
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (inqModal && !inqModal.classList.contains("hidden")) closeInquiryModal();
+          if (newsPrevModal && !newsPrevModal.classList.contains("hidden")) closeNewsPreviewModal();
+        }
       });
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+      captureUtmParams();
       renderFlowerGalleries();
       renderNews();
       renderFaqs();

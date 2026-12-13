@@ -2,6 +2,24 @@
 // Fetches 이레가든빌리지 Naver Blog official RSS feed live & caches for 15 minutes
 export async function onRequestGet() {
   const RSS_URL = "https://rss.blog.naver.com/ire-garden.xml";
+
+  const decodeEntities = (str) =>
+    String(str || "")
+      .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&nbsp;/gi, " ")
+      .replace(/&amp;/gi, "&")
+      .replace(/&lt;/gi, "<")
+      .replace(/&gt;/gi, ">")
+      .replace(/&quot;/gi, '"')
+      .replace(/&#39;|&apos;/gi, "'")
+      .replace(/&#(\d+);/g, (_, n) => {
+        const code = Number(n);
+        return Number.isFinite(code) ? String.fromCharCode(code) : "";
+      })
+      .replace(/\s+/g, " ")
+      .trim();
+
   try {
     const res = await fetch(RSS_URL, {
       headers: { "User-Agent": "Mozilla/5.0 (compatible; IregardenSite/1.0)" }
@@ -16,14 +34,24 @@ export async function onRequestGet() {
       const block = match[1];
       const getTag = (tag) => {
         const m = new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, "i").exec(block);
-        if (!m) return "";
-        return m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").trim();
+        return m ? m[1] : "";
       };
-      const title = getTag("title")
-        .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
-        .replace(/&quot;/g, '"').replace(/&#39;/g, "'");
-      const rawLink = getTag("link").split("?")[0];
-      const pubDate = getTag("pubDate");
+
+      const title = decodeEntities(getTag("title"));
+      const rawLink = decodeEntities(getTag("link")).split("?")[0];
+      const rawDesc = decodeEntities(getTag("description"));
+      const summary = rawDesc
+        ? rawDesc.length > 130
+          ? rawDesc.slice(0, 130).trim() + "…"
+          : rawDesc
+        : "이레가든빌리지 공식 네이버 블로그에 등록된 최신 소식입니다.";
+      const excerpt = rawDesc
+        ? rawDesc.length > 420
+          ? rawDesc.slice(0, 420).trim() + "…"
+          : rawDesc
+        : summary;
+
+      const pubDate = decodeEntities(getTag("pubDate"));
       let dateStr = "";
       if (pubDate) {
         const d = new Date(pubDate);
@@ -35,13 +63,15 @@ export async function onRequestGet() {
           dateStr = `${yy}.${mm}.${dd}`;
         }
       }
-      let category = "이레가든 소식";
-      if (/클래스|공유학교|수업|아카데미|체험/.test(title)) category = "가드닝 클래스";
+
+      let category = "이레가든빌리지 일상";
+      if (/클래스|공유학교|수업|아카데미|체험|교육농장/.test(title)) category = "가드닝 클래스";
       else if (/꽃다발|꽃바구니|졸업식|어버이날|스승의날|플라워/.test(title)) category = "플라워";
-      else if (/식물|율마|허브|정원|다육|관엽/.test(title)) category = "식물도감";
+      else if (/정원|리모델링|시공|플랜테리어|조경|트리|공간연출|제이조은/.test(title)) category = "정원·플랜테리어";
+      else if (/식물|율마|허브|다육|관엽|도감|분갈이/.test(title)) category = "식물도감";
 
       if (title && rawLink) {
-        items.push({ category, title, date: dateStr, url: rawLink });
+        items.push({ category, title, summary, excerpt, date: dateStr, url: rawLink });
       }
     }
 

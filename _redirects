@@ -1,0 +1,11 @@
+# Canonical host normalization
+https://iregarden.com/* https://www.iregarden.com/:splat 301!
+http://iregarden.com/* https://www.iregarden.com/:splat 301!
+
+# Legacy / merged route redirects
+/gallery /space/ 301
+/gallery/ /space/ 301
+/plant /flower/ 301
+/plant/ /flower/ 301
+/iregardenvillage /space/ 301
+/blank-1 /space/ 301

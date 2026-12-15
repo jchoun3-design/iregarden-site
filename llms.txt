@@ -1,33 +1,27 @@
 # 이레가든빌리지 (IREGARDENVILLAGE)
 
-> 경기도 김포시 양촌읍 약 600평 규모의 복합식물문화공간. 농업회사법인 조은플라워(주)(대표이사 김방석)가 운영하며, 4개 테마 디자인정원·생태연못·대형 식물 마켓·스마트팜·북카페와 함께 꽃다발·꽃바구니·관엽식물 맞춤 주문, 단체 가드닝 클래스, 가든디자이너 아카데미를 제공합니다.
+> 경기도 김포시 양촌읍 약 600평 규모의 복합식물문화공간. 농업회사법인 조은플라워(주)(대표이사 김방석)가 운영하며, 디자인정원·생태연못·대형 식물 마켓·스마트팜·북카페와 함께 꽃다발·꽃바구니·관엽식물 맞춤 주문, 단체 가드닝 클래스·아카데미, 식물공간디자인기업 제이조은(J.Choun)의 정원 시공·플랜테리어를 제공합니다.
 
 ## 기본 정보
 - 공식 홈페이지: https://www.iregarden.com/
 - 운영 법인: 농업회사법인 조은플라워(주) (대표이사 김방석)
+- 공간디자인·시공 브랜드: 제이조은 (J.Choun, https://www.jchoun.com)
 - 주소: 경기도 김포시 양촌읍 대명항로 46 (위도 37.6552947, 경도 126.6137379)
-- 영업시간: 월요일–토요일 09:00–19:00 (매주 일요일 정기휴무)
-- 대표 전화: 031-982-1650
-- 이메일 문의: chounflower@naver.com
-- 카카오톡 채널 상담: https://pf.kakao.com/_hayxaxj
-- 네이버 예약 (꽃다발·꽃바구니): https://m.booking.naver.com/booking/6/bizes/998579/items/5709803?area=pll&lang=ko&tab=details&theme=place
+- 영업시간: 월요일–토요일 09:00–19:00 · 매주 일요일 정기휴무 (일요일 오후 비정기 오픈 여부는 당일 전화(031-982-1650)로 확인해 주세요.)
+- 대표 전화: 031-982-1650 (정원 시공·디자인 문의: 070-4177-1650)
+- 카카오톡 채널: https://pf.kakao.com/_hayxaxj
+- 네이버 예약: https://m.booking.naver.com/booking/6/bizes/998579/items/5709803?area=pll&lang=ko&tab=details&theme=place
+- 공식 유튜브: https://www.youtube.com/@iregardenvillage
 - 공식 네이버 블로그: https://m.blog.naver.com/ire-garden
-- 네이버 플레이스: https://m.place.naver.com/place/1512253288/home
 
-## 주요 서비스
-- **FLOWER (꽃다발·꽃바구니 맞춤 주문)**: 원하시는 컬러·분위기·예산에 맞춰 제작하는 꽃바구니 및 꽃다발 (네이버 예약 및 전화 주문 031-982-1650).
-- **PLANT (관엽식물·공기정화식물 맞춤 오더)**: 관엽대품·관엽소품·동·서양란·맞춤 플랜테리어 및 가드닝 맞춤 제작 (카카오톡 채널 상담 및 전화 주문).
-- **CLASS (단체 체험·가드닝 클래스 & 가든디자이너 아카데미)**: 학교·기관·기업 대상 단체 가드닝 체험 및 전문 가든디자이너 양성 아카데미 (전화 031-982-1650 및 이메일 chounflower@naver.com 문의).
-- **DESIGN GARDEN & SPACE**: 4개 테마 디자인정원, 생태연못, 대형 식물 마켓, 스마트팜 시설, 북카페 (지역사회 개방, 식물 구매 없이도 무료 관람 가능).
+## 주요 페이지
+- [홈](https://www.iregarden.com/): 브랜드 소개, 핵심 서비스 안내, 최신 쇼츠·블로그 소식
+- [공간 소개 · 갤러리](https://www.iregarden.com/space/): 4개 테마 디자인정원·생태연못·스마트팜·인증 및 공간 갤러리
+- [플라워 · 관엽식물 주문](https://www.iregarden.com/flower/): 꽃다발·꽃바구니·관엽대품·소품·동서양란 맞춤 주문 (김포 10만 원 이상 무료배송)
+- [가드닝 클래스](https://www.iregarden.com/class/): 단체 가드닝 체험(교육농장·S2B) 및 가든디자이너 아카데미
+- [정원 · 플랜테리어](https://www.iregarden.com/planterior/): 제이조은(J.Choun) 정원 리모델링·상업/공공공간 플랜테리어 사례
+- [소식 · 블로그](https://www.iregarden.com/news/): 공식 블로그·유튜브 쇼츠 아카이브
+- [오시는 길 · FAQ](https://www.iregarden.com/visit/): 위치, 영업시간, 자주 묻는 질문
 
-## 주요 인증 및 수상
-- 중소벤처기업부 백년가게 선정
-- 농촌진흥청 농촌교육농장 인증 (2020–2026)
-- 농촌융복합산업(6차산업) 인증 (2020)
-- 경기도 교육지원청 8대 체험 분야 체험터 등록 (2021)
-
-## 상세 문서 및 실시간 API
-- 전체 상세 정보: https://www.iregarden.com/llms-full.txt
-- 최신 블로그 소식 JSON API: https://www.iregarden.com/api/news
-- 현재 시즌 공지·팝업 JSON API: https://www.iregarden.com/api/popup
-- 사이트맵: https://www.iregarden.com/sitemap.xml
+## AI 상세 지식 파일
+- [전체 상세 안내 (llms-full.txt)](https://www.iregarden.com/llms-full.txt)

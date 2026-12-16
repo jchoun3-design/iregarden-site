@@ -769,6 +769,19 @@
         </article>
       </div>
 
+      <!-- 관엽식물 · 맞춤 화분 탭 바로가기 유도 배너 -->
+      <div class="border hairline bg-surface/75 px-5 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <p class="font-latin text-[11px] tracking-[0.16em] uppercase text-moss font-medium">PLANT · INDOOR PLANTS &amp; POTS</p>
+          <p class="text-sm text-ink font-medium">개업화분 · 관엽식물 · 동서양란을 찾으시나요?</p>
+          <p class="text-xs text-muted font-light">관엽대품·소품·동서양란·맞춤 플랜테리어 상품도 바로 확인하실 수 있습니다.</p>
+        </div>
+        <button type="button" data-jump-shop-tab="plant" class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 bg-moss text-ground text-xs sm:text-sm font-medium hover:bg-ink transition-colors">
+          <span>PLANT 관엽식물 · 맞춤화분 식물 보기</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+
       <div class="border-t hairline pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="space-y-1">
           <p class="text-xs text-muted">꽃다발·꽃바구니는 네이버 예약 또는 전화로 간편하게 주문하실 수 있습니다.</p>
@@ -920,6 +933,18 @@
             <p class="text-sm text-muted font-light leading-relaxed">
               카페·상업공간·오피스·주택의 채광과 동선, 관리 난이도에 맞춘 수종 선정부터 실내외 정원 식재, 화분 세팅과 사후 관리 가이드까지 공간 맞춤형 플랜테리어·가드닝을 제안합니다.
             </p>
+            <div class="pt-3 flex flex-wrap items-center gap-2.5">
+              <button type="button" data-nav="planterior" class="nav-trigger inline-flex items-center gap-1.5 px-4 py-2 bg-moss text-ground text-xs font-medium hover:bg-ink transition-colors">
+                <i data-lucide="images" class="w-3.5 h-3.5"></i>
+                <span>PLANTERIOR 포트폴리오 보러가기</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+              <a href="https://www.jchoun.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 border border-ink/25 bg-ground text-ink text-xs font-medium hover:border-ink transition-colors">
+                <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                <span>제이조은 홈페이지 포트폴리오 보기</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
           </div>
         </article>
       </div>
@@ -2699,6 +2724,12 @@
 
       document.querySelectorAll(".shop-tab-btn").forEach(btn => {
         btn.addEventListener("click", () => switchShopTab(btn.dataset.shopTab));
+      });
+      document.querySelectorAll("[data-jump-shop-tab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          switchShopTab(btn.dataset.jumpShopTab);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
       });
       renderSpaceGallery();
       renderPortfolioProjects();

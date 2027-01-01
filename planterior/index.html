@@ -37,202 +37,224 @@
   <!-- 통합 SEO + AI 검색(GEO/AEO: Google, Naver, Gemini, ChatGPT, Claude) 구조화 데이터 -->
   <script id="geo-jsonld" type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://www.iregarden.com/#website",
-        "url": "https://www.iregarden.com/",
-        "name": "이레가든빌리지 (IREGARDENVILLAGE)",
-        "alternateName": ["이레가든빌리지", "IREGARDENVILLAGE", "조은플라워"],
-        "inLanguage": "ko-KR",
-        "publisher": { "@id": "https://www.iregarden.com/#organization" }
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.iregarden.com/#website",
+      "url": "https://www.iregarden.com/",
+      "name": "이레가든빌리지 (IREGARDENVILLAGE)",
+      "alternateName": [
+        "이레가든빌리지",
+        "IREGARDENVILLAGE",
+        "조은플라워"
+      ],
+      "inLanguage": "ko-KR",
+      "publisher": {
+        "@id": "https://www.iregarden.com/#organization"
+      }
+    },
+    {
+      "@type": [
+        "LocalBusiness",
+        "Florist",
+        "GardenStore",
+        "TouristAttraction"
+      ],
+      "logo": "https://www.iregarden.com/favicon-512x512.png",
+      "@id": "https://www.iregarden.com/#organization",
+      "name": "이레가든빌리지",
+      "alternateName": [
+        "IREGARDENVILLAGE",
+        "농업회사법인 조은플라워(주)"
+      ],
+      "legalName": "농업회사법인 조은플라워(주)",
+      "founder": {
+        "@type": "Person",
+        "name": "김방석",
+        "jobTitle": "대표이사"
       },
-      {
-        "@type": ["LocalBusiness", "Florist", "GardenStore", "TouristAttraction"],
-        "logo": "https://www.iregarden.com/favicon-512x512.png",
-        "@id": "https://www.iregarden.com/#organization",
-        "name": "이레가든빌리지",
-        "alternateName": ["IREGARDENVILLAGE", "농업회사법인 조은플라워(주)"],
-        "legalName": "농업회사법인 조은플라워(주)",
-        "founder": { "@type": "Person", "name": "김방석", "jobTitle": "대표이사" },
-        "description": "농업회사법인 조은플라워(주)가 운영하는 경기도 김포시 양촌읍 약 600평 규모의 복합식물문화공간. 4개 테마 디자인정원, 생태연못, 대형 식물 마켓, 스마트팜, 북카페를 운영하며 꽃다발·꽃바구니 네이버 예약·전화 주문, 관엽식물 카카오톡·전화 맞춤 주문, 단체 가드닝 클래스 및 가든디자이너 아카데미, 제이조은 정원 시공·공간 플랜테리어를 제공합니다.",
-        "url": "https://www.iregarden.com/",
-        "image": "https://www.iregarden.com/assets/og_image.jpg",
-        "telephone": "+82-31-982-1650",
-        "email": "chounflower@naver.com",
-        "foundingDate": "2018-03",
-        "priceRange": "$$",
-        "areaServed": ["김포시", "경기도", "인천 서구", "강화군", "고양시 일산"],
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "양촌읍 대명항로 46",
-          "addressLocality": "김포시",
-          "addressRegion": "경기도",
-          "addressCountry": "KR"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 37.6552947,
-          "longitude": 126.6137379
-        },
-        "openingHoursSpecification": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-            "opens": "09:00",
-            "closes": "19:00"
-          }
-        ],
-        "contactPoint": [
-          {
-            "@type": "ContactPoint",
-            "telephone": "+82-31-982-1650",
-            "contactType": "customer service",
-            "areaServed": "KR",
-            "availableLanguage": ["Korean"]
-          },
-          {
-            "@type": "ContactPoint",
-            "telephone": "+82-70-4177-1650",
-            "contactType": "sales",
-            "areaServed": "KR",
-            "availableLanguage": ["Korean"]
-          },
-          {
-            "@type": "ContactPoint",
-            "email": "chounflower@naver.com",
-            "contactType": "reservations",
-            "areaServed": "KR",
-            "availableLanguage": ["Korean"]
-          }
-        ],
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "이레가든빌리지 주요 서비스",
-          "itemListElement": [
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "꽃다발 · 꽃바구니 맞춤 주문 (FLOWER)",
-                "description": "원하시는 컬러·분위기·예산에 맞춘 꽃다발 및 꽃바구니 제작 (네이버 예약 및 전화 주문)"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "관엽식물 · 공기정화식물 맞춤 오더 (PLANT)",
-                "description": "관엽대품·관엽소품·동·서양란·맞춤 플랜테리어 및 가드닝 오더 (카카오톡 채널 및 전화 주문)"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "단체 가드닝 클래스 및 가든디자이너 아카데미 (CLASS)",
-                "description": "학교·기관·기업 단체 원예 체험 프로그램 및 전문 가든디자이너 양성 아카데미"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "정원 리모델링 · 공간 플랜테리어 (제이조은)",
-                "description": "단독주택·타운하우스 야외 정원 리모델링 및 상업·공공공간 실내 보태니컬 플랜테리어 설계·시공"
-              }
-            }
+      "description": "농업회사법인 조은플라워(주)가 운영하는 경기도 김포시 양촌읍 약 600평 규모의 복합식물문화공간. 4개 테마 디자인정원, 생태연못, 대형 식물 마켓, 스마트팜, 북카페를 운영하며 꽃다발·꽃바구니 네이버 예약·전화 주문, 관엽식물 카카오톡·전화 맞춤 주문, 단체 가드닝 클래스 및 가든디자이너 아카데미, 제이조은 정원 시공·공간 플랜테리어를 제공합니다.",
+      "url": "https://www.iregarden.com/",
+      "image": "https://www.iregarden.com/assets/og_image.jpg",
+      "telephone": "+82-31-982-1650",
+      "email": "chounflower@naver.com",
+      "foundingDate": "2018-03",
+      "priceRange": "$$",
+      "areaServed": [
+        "김포시",
+        "경기도",
+        "인천 서구",
+        "강화군",
+        "고양시 일산"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "양촌읍 대명항로 46",
+        "addressLocality": "김포시",
+        "addressRegion": "경기도",
+        "addressCountry": "KR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.6552947,
+        "longitude": 126.6137379
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        }
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+82-31-982-1650",
+          "contactType": "customer service",
+          "areaServed": "KR",
+          "availableLanguage": [
+            "Korean"
           ]
         },
-        "sameAs": [
-          "https://m.blog.naver.com/ire-garden",
-          "https://pf.kakao.com/_hayxaxj",
-          "https://m.place.naver.com/place/1512253288/home",
-          "https://www.youtube.com/@iregardenvillage",
-          "https://www.jchoun.com"
-        ],
-        "award": [
-          "중소벤처기업부 백년가게 선정",
-          "농촌진흥청 농촌교육농장 인증 (2020-2026)",
-          "농촌융복합산업(6차산업) 인증 (2020)",
-          "경기도 교육지원청 8대 체험 분야 체험터 등록 (2021)"
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://www.iregarden.com/#breadcrumb",
+        {
+          "@type": "ContactPoint",
+          "telephone": "+82-70-4177-1650",
+          "contactType": "sales",
+          "areaServed": "KR",
+          "availableLanguage": [
+            "Korean"
+          ]
+        },
+        {
+          "@type": "ContactPoint",
+          "email": "chounflower@naver.com",
+          "contactType": "reservations",
+          "areaServed": "KR",
+          "availableLanguage": [
+            "Korean"
+          ]
+        }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "이레가든빌리지 주요 서비스",
         "itemListElement": [
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "이레가든빌리지 홈",
-            "item": "https://www.iregarden.com/"
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "꽃다발 · 꽃바구니 맞춤 주문 (FLOWER)",
+              "description": "원하시는 컬러·분위기·예산에 맞춘 꽃다발 및 꽃바구니 제작 (네이버 예약 및 전화 주문)"
+            }
           },
           {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "정원 · 공간 플랜테리어",
-            "item": "https://www.iregarden.com/planterior/"
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "관엽식물 · 공기정화식물 맞춤 오더 (PLANT)",
+              "description": "관엽대품·관엽소품·동·서양란·맞춤 플랜테리어 및 가드닝 오더 (카카오톡 채널 및 전화 주문)"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "단체 가드닝 클래스 및 가든디자이너 아카데미 (CLASS)",
+              "description": "학교·기관·기업 단체 원예 체험 프로그램 및 전문 가든디자이너 양성 아카데미"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "정원 리모델링 · 공간 플랜테리어 (제이조은)",
+              "description": "단독주택·타운하우스 야외 정원 리모델링 및 상업·공공공간 실내 보태니컬 플랜테리어 설계·시공"
+            }
           }
         ]
       },
-      {
-        "@type": "FAQPage",
-        "@id": "https://www.iregarden.com/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "이레가든빌리지 영업시간과 휴무일은 어떻게 되나요?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "월요일부터 토요일까지 09:00~19:00 운영하며, 매주 일요일은 정기휴무입니다. (일요일 오후 비정기 오픈 여부는 당일 전화(031-982-1650)로 확인해 주세요.)"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "꽃다발과 꽃바구니는 어떻게 주문하나요?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "원하시는 컬러와 가격대에 맞춰 제작되는 꽃다발과 꽃바구니는 네이버 예약 또는 전화(031-982-1650)로 주문할 수 있습니다."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "관엽식물이나 개업 화분은 어떻게 주문하나요?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "카카오톡 채널(이레가든빌리지) 상담 또는 전화(031-982-1650)를 통해 공간 분위기와 예산에 맞는 관엽식물을 맞춤 추천 및 주문하실 수 있습니다."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "단체 체험 및 가드닝 클래스, 아카데미는 어떻게 문의하나요?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "체험과 가드닝 클래스는 단체 예약 전용으로 운영되며, 전화(031-982-1650) 또는 이메일(chounflower@naver.com)로 문의해 주시면 일정과 커리큘럼을 안내해 드립니다."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "식물을 구매하지 않아도 정원을 둘러볼 수 있나요?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "네, 4개 테마 디자인정원과 생태연못은 지역사회에 개방되어 있어 식물을 구매하지 않으셔도 자유롭게 관람하고 쉬어 가실 수 있습니다."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "이레가든빌리지 주소와 위치는 어디인가요?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "경기도 김포시 양촌읍 대명항로 46에 위치해 있습니다."
-            }
+      "sameAs": [
+        "https://m.blog.naver.com/ire-garden",
+        "https://pf.kakao.com/_hayxaxj",
+        "https://m.place.naver.com/place/1512253288/home",
+        "https://www.youtube.com/@iregardenvillage",
+        "https://www.jchoun.com",
+        "https://www.instagram.com/iregarden_village"
+      ],
+      "award": [
+        "중소벤처기업부 백년가게 선정",
+        "농촌진흥청 농촌교육농장 인증 (2020-2026)",
+        "농촌융복합산업(6차산업) 인증 (2020)",
+        "경기도 교육지원청 8대 체험 분야 체험터 등록 (2021)"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.iregarden.com/planterior/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "이레가든빌리지 홈",
+          "item": "https://www.iregarden.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "정원 리모델링 · 공간 플랜테리어",
+          "item": "https://www.iregarden.com/planterior/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.iregarden.com/planterior/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "정원 리모델링과 공간 플랜테리어는 어떤 공간을 시공하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "자매 브랜드 제이조은(J.Choun)이 단독주택·타운하우스 야외 정원 리모델링부터 카페·병원·오피스·쇼룸·도서관 등 상업·공공공간 실내 보태니컬 플랜테리어까지 설계·시공합니다."
           }
-        ]
-      }
-    ]
-  }
+        },
+        {
+          "@type": "Question",
+          "name": "시공 가능 지역은 어디까지인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "김포시를 중심으로 인천·일산(고양)·파주·강화·서울 등 수도권 전역의 정원 시공 및 실내 플랜테리어 상담이 가능합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "플랜테리어·정원 시공 상담과 견적은 어떻게 진행되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "시공 직통 전화(070-4177-1650) 또는 카카오톡 채널로 공간 사진과 대략적인 면적·희망 콘셉트를 보내주시면, 현장 진단 후 규모와 범위에 맞춘 견적 가이드를 제안해 드립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "시공 후 정원·식물 유지관리도 가능한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네, 공간 여건과 식재 구성에 맞춘 정원·식물 유지관리 서비스를 1:1 맞춤 상담으로 안내해 드립니다."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 
 
@@ -1611,19 +1633,31 @@
     const FAQS = [
       {
         q: "영업시간과 휴무일은 어떻게 되나요?",
-        a: "월요일부터 토요일까지 09:00~19:00 운영하며, 매주 일요일은 정기휴무입니다. (일요일 오후 비정기 오픈 여부는 당일 전화(031-982-1650)로 확인해 주세요.)"
+        a: "월요일부터 토요일까지 09:00~19:00 운영하며, 매주 일요일은 정기휴무입니다. 일요일 오후 비정기 오픈 여부는 당일 전화(031-982-1650)로 확인해 주세요. 일요일에 필요한 꽃다발·화분은 토요일 사전 픽업으로 예약하실 수 있습니다."
       },
       {
-        q: "네이버 예약으로 어떤 서비스를 이용할 수 있나요?",
-        a: "꽃다발과 꽃바구니 상품 주문 예약만 네이버 예약으로 가능합니다. 원하시는 컬러와 가격대에 맞춰 제작해 드립니다."
+        q: "꽃다발과 꽃바구니는 어떻게 주문하나요?",
+        a: "꽃다발(5만 원대~)과 꽃바구니(7만 원대~)는 네이버 예약 또는 전화(031-982-1650)로 원하시는 컬러와 예산에 맞춰 사전 주문하실 수 있습니다. 졸업식·어버이날 등 성수기에는 사전 예약을 권장합니다."
       },
       {
-        q: "체험 및 가드닝 클래스는 어떻게 예약하나요?",
-        a: "체험과 가드닝 클래스는 단체 예약 전용으로 운영됩니다. 전화(031-982-1650 또는 080-324-1000)로 문의해 주시면 일정과 인원을 협의해 드립니다."
+        q: "관엽식물·개업화분 주문과 김포 무료배송 기준이 궁금해요.",
+        a: "관엽식물(10만 원대~)과 동·서양란(5만 원~)은 카카오톡 채널(이레가든빌리지) 또는 전화(031-982-1650)로 공간 채광과 예산에 맞춰 상담 후 제작해 드립니다. 김포시 전역은 10만 원 이상 구매 시 무료배송을 지원하며, 인근 인천 서구·일산·강화 지역은 협의 배송이 가능합니다."
       },
       {
-        q: "식물을 구매하지 않아도 둘러볼 수 있나요?",
-        a: "네, 디자인 정원은 개방되어 있어 식물을 구매하지 않으셔도 자유롭게 관람하고 쉬어 가실 수 있습니다."
+        q: "체험 및 가드닝 클래스, 아카데미는 어떻게 예약하나요?",
+        a: "농촌진흥청 인증 농촌교육농장(당일 최대 30명)이자 학교장터(S2B) 등록 기관으로, 학교·기관·기업 단체 가드닝 체험과 가든디자이너 아카데미를 운영합니다. 전화(031-982-1650) 또는 이메일(chounflower@naver.com)로 일정과 인원을 문의해 주세요."
+      },
+      {
+        q: "정원 리모델링이나 카페·병원·오피스 플랜테리어 상담은 어떻게 하나요?",
+        a: "자매 브랜드인 식물공간디자인기업 제이조은(J.Choun)이 김포·인천·일산·파주·강화·서울 등 수도권 지역의 주택 정원 리모델링과 상업·공공공간 실내 플랜테리어를 설계·시공합니다. 시공 직통 전화(070-4177-1650) 또는 카카오톡 채널로 현장 사진과 함께 문의하시면 안내해 드립니다."
+      },
+      {
+        q: "식물을 구매하지 않아도 정원을 둘러볼 수 있나요?",
+        a: "네, 4개 테마 디자인정원과 생태연못은 지역사회에 개방되어 있어 식물을 구매하지 않으셔도 자유롭게 관람하고 쉬어 가실 수 있습니다."
+      },
+      {
+        q: "주차가 가능한가요? 위치는 어디인가요?",
+        a: "경기도 김포시 양촌읍 대명항로 46에 위치해 있으며 매장 내 전용 주차가 가능합니다. 네이버 지도 또는 카카오맵에서 '이레가든빌리지'를 검색해 편하게 방문하실 수 있습니다."
       }
     ];
 
@@ -2570,22 +2604,30 @@
         setMobileMenuOpen(isCurrentlyHidden);
       });
 
-      // 외부/전화 클릭 GA4 추적 (팝업 표시 여부와 무관하게 1회 등록)
+      // 외부/전화/지도 4대 채널 클릭 GA4 추적 (팝업 표시 여부와 무관하게 1회 등록)
       document.addEventListener("click", (e) => {
         const a = e.target.closest("a[href]");
         if (!a) return;
         const href = a.getAttribute("href") || "";
         const label = (a.textContent || "").trim().slice(0, 60);
-        if (href.includes("booking.naver.com")) {
-          trackGaEvent("naver_booking_click", { link_text: label, link_url: href });
+        const clickLoc = a.dataset.floatingCta
+          ? "floating_bar"
+          : (a.closest("#seasonPopupModal") ? "season_popup" : (a.closest("footer") ? "footer" : "page_body"));
+        if (href.includes("booking.naver.com") || (href.includes("place.naver.com") && href.includes("/ticket"))) {
+          trackGaEvent("naver_booking_click", { link_text: label, link_url: href, click_location: clickLoc });
         } else if (href.includes("pf.kakao.com")) {
-          trackGaEvent("kakao_consult_click", { link_text: label, link_url: href });
+          trackGaEvent("kakao_consult_click", { link_text: label, link_url: href, click_location: clickLoc });
         } else if (href.startsWith("tel:")) {
-          trackGaEvent("phone_call_click", { phone_number: href.replace("tel:", ""), link_text: label });
+          trackGaEvent("phone_call_click", { phone_number: href.replace("tel:", ""), link_text: label, click_location: clickLoc });
+        } else if (href.includes("map.naver.com") || href.includes("map.kakao.com") || href.includes("place.naver.com")) {
+          const provider = href.includes("kakao") ? "kakao_map" : "naver_place";
+          trackGaEvent("map_directions_click", { map_provider: provider, link_text: label, link_url: href, click_location: clickLoc });
         } else if (href.includes("blog.naver.com")) {
-          trackGaEvent("naver_blog_click", { link_text: label, link_url: href });
+          trackGaEvent("naver_blog_click", { link_text: label, link_url: href, click_location: clickLoc });
         } else if (href.includes("youtube.com")) {
-          trackGaEvent("youtube_channel_click", { link_text: label, link_url: href });
+          trackGaEvent("youtube_channel_click", { link_text: label, link_url: href, click_location: clickLoc });
+        } else if (href.includes("instagram.com")) {
+          trackGaEvent("instagram_click", { link_text: label, link_url: href, click_location: clickLoc });
         }
       });
 
